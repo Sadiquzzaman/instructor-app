@@ -1,6 +1,6 @@
 # Data safety (Google Play) and App Privacy (App Store) answers
 
-A draft answer sheet, made from what the app's code does on 24 Nov 2026. The owner checks it, then fills in Play Console's "Data safety" form and App Store Connect's "App Privacy". Anything the app can't know (how long the server keeps data, the hosting company) is marked **Owner / backend to confirm**.
+A draft answer sheet, made from what the app's code does (24 Nov 2026; updated 5 Dec 2026 for account deletion and fees). The owner checks it, then fills in Play Console's "Data safety" form and App Store Connect's "App Privacy". Anything the app can't know (how long the server keeps data, the hosting company) is marked **Owner / backend to confirm**.
 
 ## 1. What the app does and does not do
 
@@ -29,12 +29,13 @@ For each type: collected, shared, optional or required, and why. "Shared" means 
 | Audio → Voice or sound recordings | Yes | Optional | App functionality | IELTS Speaking answers |
 | Files and docs → Files and docs | Yes | Optional | App functionality | Homework hand-ins and attachments the person chooses |
 | App activity → Other user-generated content | Yes | Required for students in a test | App functionality | Test answers, homework text, leave reasons |
+| Financial info → Other financial info | Yes | Optional (only schools that use Fees) | App functionality | School fee records staff type in: amounts, method (cash, bKash…), date, reference. No card or bank numbers, and no money moves through the app |
 | App info and performance → Diagnostics | **No** | | | No crash reporting |
 | Device or other IDs | Yes | Required | Account management, Fraud prevention and security | The phone's make and model and the app version, shown in "Your devices" so a person can sign out a lost phone. No advertising id. |
 
 **Security practices (Play):**
 - Data is encrypted in transit: **Yes** (HTTPS only).
-- You can request that data is deleted: **Yes, once the deletion endpoint exists** ([tes-taker#358](https://github.com/Sadiquzzaman/tes-taker/issues/358)). Play also asks for a web link for deletion. **Don't submit the form until #358 and its web page are live.**
+- You can request that data is deleted: **Yes.** In the app: Account → Delete account (tes-taker #364, app 0.2.0). Play also asks for a **web link** where people can ask for deletion without the app; that page is [tes-taker#359](https://github.com/Sadiquzzaman/tes-taker/issues/359). **Don't submit the form until #359 is live.**
 - Independent security review: No.
 - Committed to Play Families policy: see §4.
 
@@ -47,6 +48,7 @@ For each type: collected, shared, optional or required, and why. "Shared" means 
 | Contact Info | Name, Email Address, Phone Number | App Functionality |
 | Location | Precise Location | App Functionality |
 | User Content | Photos or Videos, Audio Data, Other User Content (answers, homework, messages) | App Functionality |
+| Financial Info | Other Financial Info (school fee records) | App Functionality |
 | Identifiers | User ID, Device ID (make and model only) | App Functionality |
 | Diagnostics | None | |
 | Usage Data | None | |
