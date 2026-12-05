@@ -10,6 +10,7 @@ import 'package:instructor_app/features/auth/screens/signup_choice_screen.dart';
 import 'package:instructor_app/features/auth/screens/signup_form_screen.dart';
 import 'package:instructor_app/features/auth/screens/verify_code_screen.dart';
 import 'package:instructor_app/features/account/screens/account_screen.dart';
+import 'package:instructor_app/features/account/screens/delete_account_screen.dart';
 import 'package:instructor_app/features/attendance/screens/my_attendance_screen.dart';
 import 'package:instructor_app/features/calendar/screens/calendar_screen.dart';
 import 'package:instructor_app/features/chat/screens/chat_screens.dart';
@@ -544,6 +545,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutes.help,
             builder: (context, state) => const HelpScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.accountDelete,
+            builder: (context, state) => const DeleteAccountScreen(),
           ),
           // Every page of the web's menu: "use the website for now" until its
           // stage builds it.

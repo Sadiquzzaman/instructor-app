@@ -119,10 +119,62 @@ class TeacherRequest {
   }
 }
 
+/// `GET /me/account-deletion` (tes-taker #364): may this person delete their
+/// account? Owners of an organisation may not ([ownedOrganizations] names
+/// them); they hand it over through support first.
+@immutable
+class DeletionStatus {
+  const DeletionStatus({
+    required this.canDelete,
+    this.ownedOrganizations = const [],
+  });
+
+  final bool canDelete;
+  final List<String> ownedOrganizations;
+
+  static DeletionStatus fromJson(Object? json) {
+    if (json is! Map) return const DeletionStatus(canDelete: false);
+    final orgs = json['organizations'];
+    return DeletionStatus(
+      canDelete: json['canDelete'] == true,
+      ownedOrganizations: [
+        if (orgs is List)
+          for (final o in orgs)
+            if (o is Map && o['name'] is String) o['name'] as String,
+      ],
+    );
+  }
+}
+
 class AccountRepository {
   AccountRepository(this.api);
 
   final ApiClient api;
+
+  Future<DeletionStatus> deletionStatus() async =>
+      DeletionStatus.fromJson((await api.get('/me/account-deletion')).payload);
+
+  /// Sends a 5-minute code to the account's phone; returns it masked.
+  Future<String> sendDeletionCode() async {
+    final p = (await api.post(
+      '/me/account-deletion/otp',
+      data: <String, Object?>{},
+    )).payload;
+    return p is Map ? (p['maskedPhone'] as String? ?? '') : '';
+  }
+
+  /// Deletes (deactivates and anonymises) the account, confirmed with the
+  /// [password] or the [otp]. Every device is signed out on success.
+  Future<void> deleteAccount({String? password, String? otp, String? reason}) =>
+      api.post(
+        '/me/account-deletion',
+        data: {
+          'password': ?password,
+          'otp': ?otp,
+          if (reason != null && reason.trim().isNotEmpty)
+            'reason': reason.trim(),
+        },
+      );
 
   Future<Profile> profile() async =>
       Profile.fromJson((await api.get('/auth/profile')).object);
@@ -219,3 +271,10 @@ final devicesProvider = FutureProvider.autoDispose<List<SignedInDevice>>((ref) {
   ref.watch(sessionProvider.select((s) => s?.userId));
   return ref.read(accountRepositoryProvider).devices();
 }, retry: (retryCount, error) => null);
+
+final deletionStatusProvider = FutureProvider.autoDispose<DeletionStatus>((
+  ref,
+) {
+  ref.watch(sessionProvider.select((s) => s?.userId));
+  return ref.read(accountRepositoryProvider).deletionStatus();
+});
