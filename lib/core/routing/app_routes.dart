@@ -21,6 +21,7 @@ abstract final class AppRoutes {
   static const attendance = '/attendance';
   static const attendanceReports = '/attendance-reports';
   static const attendanceRegister = '/attendance-register';
+  static const fees = '/fees';
   static const leave = '/leave';
   static const routine = '/routine';
   static const homework = '/homework';
@@ -85,6 +86,7 @@ abstract final class AppRoutes {
     attendance,
     attendanceReports,
     attendanceRegister,
+    fees,
     leave,
     routine,
     homework,

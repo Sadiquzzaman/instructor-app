@@ -10085,7 +10085,7 @@
   "appAttachTakePhoto": "Take a photo",
   "appAttachChoosePhotos": "Choose photos from the gallery",
   "appAttachChooseFile": "Choose a file",
-  "appAttachUploading": "Uploading… {percent}%",
+  "appAttachUploading": "Uploadingâ¦ {percent}%",
   "@appAttachUploading": {
     "placeholders": {
       "percent": {
@@ -10253,5 +10253,13 @@
   "appDeleteWrongPassword": "That password is not right.",
   "appDeleteLocked": "Too many wrong tries. Please wait up to 15 minutes, then try again.",
   "appDeleteFailed": "Could not delete the account. Please try again.",
-  "appDeleteDone": "Your account has been deleted."
+  "appDeleteDone": "Your account has been deleted.",
+  "appFeesTaka": "৳{amount}",
+  "@appFeesTaka": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

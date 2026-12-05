@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -58,7 +59,7 @@ void main() {
       'website\'s guides; a page not built yet says to use the website', (
     tester,
   ) async {
-    final app = await pumpInstructorApp(
+    await pumpInstructorApp(
       tester,
       api: _api(),
       session: testSession(),
@@ -76,10 +77,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(HelpScreen), findsOneWidget);
 
-    // A menu page the app does not have yet (the web's newest pages).
-    app.read(routerProvider).go(appMenuPages.first.route);
+    // Every page of the web's menu is in the app now (fees, 5 Dec 2026).
+    expect([for (final p in appMenuPages) p.route], isEmpty);
+
+    // A page the web adds later says to use the website.
+    await tester.pumpWidget(
+      ProviderScope(child: inLanguage(NotYetScreen(item: webMenu.first))),
+    );
     await tester.pumpAndSettle();
-    expect(find.byType(NotYetScreen), findsOneWidget);
     expect(
       find.text(
         'This page is not in the app yet. Please use the website for it for now.',
