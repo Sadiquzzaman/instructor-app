@@ -84,3 +84,10 @@ class AttendanceMark extends StatelessWidget {
     );
   }
 }
+
+/// How a class takes attendance (the web's `register.mode`).
+String registerModeName(AppLocalizations l10n, String mode) => switch (mode) {
+  'PAPER_REGISTER' => l10n.registerModePAPERREGISTER,
+  'ROLL_CALL' => l10n.registerModeROLLCALL,
+  _ => l10n.registerModeSELFCHECKIN,
+};

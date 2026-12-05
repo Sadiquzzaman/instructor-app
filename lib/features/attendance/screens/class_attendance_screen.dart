@@ -17,6 +17,7 @@ import 'package:instructor_app/core/widgets/state_views.dart';
 import 'package:instructor_app/core/widgets/status_pill.dart';
 import 'package:instructor_app/features/attendance/data/class_attendance.dart';
 import 'package:instructor_app/features/attendance/data/my_attendance.dart';
+import 'package:instructor_app/features/attendance/screens/roll_call_panel.dart';
 import 'package:instructor_app/features/attendance/widgets/attendance_mark.dart';
 import 'package:instructor_app/features/calendar/data/calendar_feed.dart';
 import 'package:instructor_app/features/shell/widgets/api_error_handling.dart';
@@ -235,6 +236,17 @@ Widget _statePill(AppLocalizations l10n, ClassSession s) {
   }
   if (s.mode == 'PAPER_REGISTER') {
     return StatusPill(label: l10n.classAttendancePaperRegister);
+  }
+  if (s.mode == 'ROLL_CALL') {
+    return s.rollCallTaken
+        ? StatusPill(
+            label: l10n.classAttendanceRollCallTaken,
+            tone: StatusTone.success,
+          )
+        : StatusPill(
+            label: l10n.classAttendanceRollCallNotTaken,
+            tone: StatusTone.warning,
+          );
   }
   return switch (s.state) {
     'OPEN' => StatusPill(
@@ -517,6 +529,15 @@ class _ClassSessionScreenState extends ConsumerState<ClassSessionScreen> {
           ],
           const SizedBox(height: AppSpacing.md),
           _cancellation(s),
+          if (s.mode == 'ROLL_CALL' &&
+              s.cancelled == null &&
+              s.closed == null) ...[
+            const SizedBox(height: AppSpacing.md),
+            RollCallPanel(
+              detail: d,
+              onSaved: (fresh) => setState(() => _latest = fresh),
+            ),
+          ],
           if (hint != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(hint, style: text.bodySmall?.copyWith(color: colors.inkMuted)),

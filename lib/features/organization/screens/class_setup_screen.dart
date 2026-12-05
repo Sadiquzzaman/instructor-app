@@ -472,6 +472,7 @@ class _ClassSetupScreenState extends ConsumerState<ClassSetupScreen> {
                               'SELF_CHECKIN': l10n.classSetupModesSELFCHECKIN,
                               'PAPER_REGISTER':
                                   l10n.classSetupModesPAPERREGISTER,
+                              'ROLL_CALL': l10n.classSetupModesROLLCALL,
                             },
                             onChanged: (v) => _update(s, {'mode': v}),
                           ),

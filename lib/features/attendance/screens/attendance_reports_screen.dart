@@ -326,9 +326,7 @@ class _DailySectionCard extends ConsumerWidget {
               '${c.cancelled ? ' (${l10n.reportsCancelled})' : ''}',
         )
         .join(', ');
-    final mode = s.mode == 'PAPER_REGISTER'
-        ? l10n.registerModePAPERREGISTER
-        : l10n.registerModeSELFCHECKIN;
+    final mode = registerModeName(l10n, s.mode);
     String group(String g) => switch (g) {
       'ABSENT' => ref.levels(context, l10n.reportsGroupABSENT),
       'MISSED_SOME' => l10n.reportsGroupMISSEDSOME,
