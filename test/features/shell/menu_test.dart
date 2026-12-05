@@ -157,6 +157,31 @@ void main() {
       expect(hasMyAttendance(null), isTrue);
     });
 
+    test('fees (5 Dec): owners, admins, staff and solo teachers, when on', () {
+      bool hasFees(MenuViewer v, Map<String, bool> f) =>
+          _routes(visibleMenu(webMenu, v, order: navItemOrder, features: f))
+              .contains('/fees');
+      MenuViewer member(String r) => MenuViewer(
+        role: r == 'STUDENT' ? 'STUDENT' : 'TEACHER',
+        sessionMode: 'organization',
+        workspaceType: 'ACADEMIC',
+        memberRole: r,
+      );
+      for (final r in ['OWNER', 'ADMIN', 'ASSISTANT']) {
+        expect(hasFees(member(r), allOn), isTrue, reason: r);
+        expect(hasFees(member(r), {...allOn, 'fees': false}), isFalse);
+      }
+      expect(hasFees(member('TEACHER'), allOn), isFalse);
+      expect(hasFees(member('STUDENT'), allOn), isFalse);
+      const solo = MenuViewer(
+        role: 'TEACHER',
+        sessionMode: 'individual',
+        workspaceType: 'ACADEMIC',
+        personalTeacherEnabled: true,
+      );
+      expect(hasFees(solo, allOn), isTrue);
+    });
+
     test('platform admins: the Admin section stays on the web', () {
       const admin = MenuViewer(
         role: 'ADMIN',

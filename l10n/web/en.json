@@ -421,7 +421,8 @@
     "plagiarismSettings": "Plagiarism settings",
     "ieltsCourses": "Courses",
     "ieltsMyCourses": "My courses",
-    "brandHome": "Instructor: go to Today"
+    "brandHome": "Instructor: go to Today",
+    "fees": "Fees"
   },
   "features": {
     "locked": {
@@ -469,7 +470,8 @@
       "Communication": "Communication",
       "Resources": "Resources",
       "IELTS": "IELTS",
-      "Integrity": "Integrity"
+      "Integrity": "Integrity",
+      "Fees": "Fees"
     },
     "catalog": {
       "allow_graded_questions": {
@@ -623,6 +625,10 @@
       "live_class_links": {
         "name": "Online class links",
         "description": "Online classes by a Zoom or Google Meet link in the course timetable."
+      },
+      "fees": {
+        "name": "Fee collection",
+        "description": "Monthly fee sheet per class: who paid, who owes, discounts, totals and reminder SMS to guardians"
       }
     },
     "limits": {
@@ -952,7 +958,8 @@
     "blocked": {
       "PAPER_REGISTER": "Attendance for this class is kept on paper.",
       "NO_PIN": "The check-in location of this class isn't set yet. Ask your admin.",
-      "CANCELLED": "This class is cancelled today."
+      "CANCELLED": "This class is cancelled today.",
+      "ROLL_CALL": "Your teacher takes the roll in this class."
     },
     "flag": {
       "EDGE_ACCURACY": "Saved, but your location was unclear near the edge; your teacher may check it.",
@@ -996,7 +1003,8 @@
       "ATTENDANCE_CHECKIN_PAPER_REGISTER": "Attendance for this class is kept on paper.",
       "ATTENDANCE_CHECKIN_NO_CLASS_TODAY": "This class doesn't meet today.",
       "ATTENDANCE_CHECKIN_NOT_YOUR_CLASS": "You can check in only to your own classes.",
-      "ATTENDANCE_CHECKIN_CANCELLED": "This class is cancelled today."
+      "ATTENDANCE_CHECKIN_CANCELLED": "This class is cancelled today.",
+      "ATTENDANCE_CHECKIN_ROLL_CALL": "Your teacher takes the roll in this class; you don't need to check in."
     },
     "onLeaveToday": "You're on approved leave today. Your classes count as Leave unless you check in.",
     "leaveLink": "Leave"
@@ -1121,6 +1129,33 @@
       "undo": "Undo change",
       "editChange": "Edit change",
       "open": "Change time or teacher"
+    },
+    "rollCall": {
+      "title": "Roll call",
+      "taken": "Roll taken",
+      "notTaken": "Roll not taken yet",
+      "closedTaken": "The roll was taken. It can be changed until the end of the class day; after that, correct a student with a reason.",
+      "closedNotTaken": "The roll can be called from the start of the class until the end of that day.",
+      "how": "How to take the roll",
+      "modeAbsentOnly": "Everyone present: tick who is absent",
+      "modeEach": "Mark each student",
+      "modeAbsentOnlyHint": "Every student is present unless you tick them as absent.",
+      "modeEachHint": "Choose Present or Absent for every student.",
+      "noStudents": "No students to mark in this class.",
+      "listLabel": "Students on the roll",
+      "present": "Present",
+      "absent": "Absent",
+      "onLeave": "On approved leave (saved as Leave): {names}",
+      "summary": "{present, number} present, {absent, number} absent",
+      "marked": "{marked, number} of {total, number} marked",
+      "save": "Save roll call",
+      "saveChanges": "Save changes",
+      "savedToast": "Roll call saved for {section}",
+      "errors": {
+        "ATTENDANCE_ROLL_CALL_NOT_NOW": "The roll can't be called now: from the start of the class until the end of that day only.",
+        "ATTENDANCE_ROLL_CALL_INCOMPLETE": "The class list changed. Close and open the class again, then mark every student.",
+        "ATTENDANCE_ROLL_CALL_NOT_ROLL_CALL": "This class doesn't take attendance by roll call."
+      }
     }
   },
   "reports": {
@@ -1223,7 +1258,8 @@
     "section": "[[Section]]",
     "mode": {
       "SELF_CHECKIN": "Self check-in",
-      "PAPER_REGISTER": "Paper register"
+      "PAPER_REGISTER": "Paper register",
+      "ROLL_CALL": "Teacher roll call"
     },
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
@@ -3849,7 +3885,8 @@
     },
     "modes": {
       "SELF_CHECKIN": "Self check-in",
-      "PAPER_REGISTER": "Paper register"
+      "PAPER_REGISTER": "Paper register",
+      "ROLL_CALL": "Teacher roll call"
     },
     "graceDefault": "Default ({minutes, number} min)",
     "graceMinutes": "{minutes, number} min",
@@ -5497,5 +5534,363 @@
     "myTitle": "My courses",
     "myIntro": "Your IELTS courses, their dates and your teachers.",
     "myEmpty": "You are not in any course yet"
+  },
+  "fees": {
+    "title": "Fees",
+    "intro": "Monthly fees by class: who paid, who still owes, and the totals.",
+    "loadFailed": "The fees did not load.",
+    "noSections": "There are no classes in an open session yet.",
+    "section": "Class",
+    "month": "Month",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "noPlan": "This class has no monthly fee yet",
+    "noPlanHint": "Set the monthly fee to start the sheet. Every student of the class gets a row each month.",
+    "planLine": "{amount} a month · {month} · due on {due}",
+    "sheetCaption": "Fees of {section}, {month}",
+    "noStudents": "No students in this class.",
+    "student": "Student",
+    "fee": "Fee",
+    "paid": "Paid",
+    "outstanding": "Owed",
+    "status": "Status",
+    "actions": "Actions",
+    "overdue": "Overdue",
+    "payInFull": "Paid in full",
+    "payInFullFor": "Mark {name} paid in full",
+    "payments": "Payments",
+    "paymentsFor": "Payments of {name}",
+    "discountButton": "Discount",
+    "discountFor": "Discount for {name}",
+    "download": "Download CSV",
+    "statuses": {
+      "PAID": "Paid",
+      "PARTIAL": "Part paid",
+      "UNPAID": "Unpaid",
+      "WAIVED": "Waived"
+    },
+    "adjustment": {
+      "WAIVER": "Waived",
+      "DISCOUNT_PERCENT": "{value}% off",
+      "DISCOUNT_AMOUNT": "{value} off"
+    },
+    "methods": {
+      "CASH": "Cash",
+      "BKASH": "bKash",
+      "NAGAD": "Nagad",
+      "ROCKET": "Rocket",
+      "BANK": "Bank",
+      "OTHER": "Other"
+    },
+    "totals": {
+      "expected": "Expected",
+      "collected": "Collected",
+      "outstanding": "Still owed",
+      "students": "Students",
+      "counts": "{paid, number} paid · {partial, number} part · {unpaid, number} unpaid"
+    },
+    "csv": {
+      "roll": "Roll",
+      "name": "Name",
+      "fee": "Fee",
+      "discount": "Discount",
+      "paid": "Paid",
+      "outstanding": "Owed",
+      "status": "Status"
+    },
+    "plan": {
+      "set": "Set monthly fee",
+      "edit": "Monthly fee",
+      "title": "Set the monthly fee",
+      "editTitle": "Change the monthly fee",
+      "intro": "What each student of this class pays every month.",
+      "amount": "Monthly fee (Taka)",
+      "amountHint": "0 for a free class.",
+      "dueDay": "Due on day",
+      "dueDayHint": "Day of the month the fee is due (1–28). After it, unpaid fees show as overdue.",
+      "startMonth": "First month",
+      "startMonthHint": "No fees are made before this month.",
+      "changeNote": "A new amount applies from this month to students who haven't paid yet; months already paid keep their amount.",
+      "save": "Save",
+      "saved": "Monthly fee saved"
+    },
+    "payment": {
+      "title": "Payments of {name}",
+      "summary": "Fee {net} · paid {paid} · owed {outstanding}",
+      "record": "Record a payment",
+      "amount": "Amount (Taka)",
+      "amountHint": "Up to {outstanding}. A part payment is fine.",
+      "method": "Paid by",
+      "paidOn": "Paid on",
+      "reference": "Reference (optional)",
+      "referenceHint": "Receipt number or bKash/Nagad transaction ID.",
+      "save": "Save payment",
+      "saved": "Payment saved",
+      "savedFor": "{name} marked paid in full",
+      "waived": "This month is waived for the student.",
+      "nothingOwed": "Nothing is owed for this month.",
+      "history": "Payments this month",
+      "none": "No payments yet.",
+      "line": "{amount} by {method} on {date}",
+      "voided": "Voided",
+      "voidedBecause": "Voided: {reason}",
+      "void": "Void",
+      "voidReason": "Why void it?",
+      "voidHint": "The payment is kept, marked voided, and the amount is owed again.",
+      "keep": "Keep it",
+      "confirmVoid": "Void payment",
+      "voidedToast": "Payment voided"
+    },
+    "discount": {
+      "title": "Discount for {name}",
+      "intro": "A discount or waiver for this student in this class, every month.",
+      "kind": "Discount",
+      "kinds": {
+        "NONE": "No discount",
+        "DISCOUNT_AMOUNT": "Fixed amount off",
+        "DISCOUNT_PERCENT": "Percent off",
+        "WAIVER": "Waive the fee (pays nothing)"
+      },
+      "amount": "Amount off (Taka)",
+      "percent": "Percent (1–100)",
+      "reason": "Reason (optional)",
+      "reasonHint": "For example: sibling, scholarship.",
+      "note": "It applies from this month to months not paid yet.",
+      "save": "Save",
+      "saved": "Discount saved",
+      "removed": "Discount removed"
+    },
+    "reminders": {
+      "button": "Send reminders",
+      "title": "Send fee reminders?",
+      "detail": "{students, plural, one {The guardians of # student who still owes get an SMS} other {The guardians of # students who still owe get an SMS}}, on your SMS credits. Pressing it again today sends nothing more.",
+      "confirm": "Send SMS",
+      "sent": "{students, number} students reminded · {sms, number} SMS"
+    },
+    "errors": {
+      "FEES_STAFF_ONLY": "Only owners, admins and staff manage fees.",
+      "FEES_NO_PLAN": "Set the monthly fee first.",
+      "FEES_MONTH_OUT_OF_RANGE": "There are no fees for that month: it is before the first month or after this month.",
+      "FEES_OVERPAYMENT": "That is more than the student owes.",
+      "FEES_WAIVED": "This month is waived for the student.",
+      "FEES_PAYMENT_VOIDED": "That payment is already voided.",
+      "FEES_STUDENT_NOT_IN_SECTION": "That student is not in this class."
+    }
+  },
+  "help": {
+    "title": "Help",
+    "intro": "Short guides for what you can do here. Each step opens the page it talks about.",
+    "noSteps": "Your menu doesn't have these pages yet. Ask whoever runs your workspace to switch them on.",
+    "guide": {
+      "student": {
+        "title": "Getting started as a student",
+        "intro": "Your school day in Instructor, step by step."
+      },
+      "teacher": {
+        "title": "Getting started as a teacher",
+        "intro": "Your classes, attendance, tests and homework."
+      },
+      "school": {
+        "title": "Running your school",
+        "intro": "Set up your organisation, then keep it running."
+      },
+      "branchManager": {
+        "title": "Running your branch",
+        "intro": "What a branch manager can open today."
+      },
+      "solo": {
+        "title": "Teaching on your own",
+        "intro": "Your own classes, tests and students."
+      },
+      "ieltsStaff": {
+        "title": "Running IELTS courses",
+        "intro": "Courses, students, tests and marking."
+      },
+      "ieltsStudent": {
+        "title": "Getting started with IELTS",
+        "intro": "Your course, your tests and your progress."
+      },
+      "platform": {
+        "title": "Running the platform",
+        "intro": "The pages platform admins use most."
+      }
+    },
+    "steps": {
+      "today": {
+        "title": "Start on Today",
+        "body": "Your classes, tests and work for today, in one place."
+      },
+      "checkIn": {
+        "title": "Check in to class",
+        "body": "Mark yourself present when class starts, and see your attendance."
+      },
+      "takeTest": {
+        "title": "Take a test",
+        "body": "Open a test when it starts and hand it in before time runs out."
+      },
+      "handInHomework": {
+        "title": "Hand in homework",
+        "body": "Write your answer, or add photos and files, then hand it in."
+      },
+      "results": {
+        "title": "See your results",
+        "body": "Your marks, grades and how you are doing in each subject."
+      },
+      "askLeave": {
+        "title": "Ask for leave",
+        "body": "Tell your school when you will miss classes, and why."
+      },
+      "timetable": {
+        "title": "Check your timetable",
+        "body": "Which class is when, every day of the week."
+      },
+      "chat": {
+        "title": "Message your class",
+        "body": "Chat with your class and your teachers."
+      },
+      "takeAttendance": {
+        "title": "Take attendance",
+        "body": "Mark who is present, late or absent in your class."
+      },
+      "createTest": {
+        "title": "Create a test",
+        "body": "Write the questions, publish the test for a class and follow it live."
+      },
+      "setHomework": {
+        "title": "Set and mark homework",
+        "body": "Give homework with a due date, then mark what students hand in."
+      },
+      "enterMarks": {
+        "title": "Enter marks",
+        "body": "Record marks from paper exams and class work."
+      },
+      "reportCards": {
+        "title": "Make report cards",
+        "body": "Report cards from the marks, ready to share with guardians."
+      },
+      "approveLeave": {
+        "title": "Answer leave requests",
+        "body": "Approve or refuse leave for the students you look after."
+      },
+      "resources": {
+        "title": "Share resources",
+        "body": "Notes, files and links for your classes."
+      },
+      "overview": {
+        "title": "See the overview",
+        "body": "How your school is doing today, and what needs attention."
+      },
+      "inviteStaff": {
+        "title": "Invite teachers and staff",
+        "body": "Add your teachers and staff, and give each one a role."
+      },
+      "addStudents": {
+        "title": "Add students",
+        "body": "Add students one by one or from a list, and see who is waiting to join."
+      },
+      "setUpClasses": {
+        "title": "Set up classes",
+        "body": "Your classes and sections, and the students in each."
+      },
+      "whoTeachesWhat": {
+        "title": "Choose who teaches what",
+        "body": "Give each teacher their subjects and classes."
+      },
+      "sessions": {
+        "title": "Set the school year",
+        "body": "Sessions and terms, so results and attendance add up correctly."
+      },
+      "attendanceSettings": {
+        "title": "Set up attendance",
+        "body": "School days, times, check-in rules and messages to guardians."
+      },
+      "plan": {
+        "title": "Check your plan",
+        "body": "Your plan, what it includes and what you have used."
+      },
+      "branchCourses": {
+        "title": "See your branch's courses",
+        "body": "The courses running at your branch, with their students and teachers."
+      },
+      "createClass": {
+        "title": "Create a class",
+        "body": "Make a class and invite your students with a link or code."
+      },
+      "markAnswers": {
+        "title": "Mark written answers",
+        "body": "Mark the answers a test can't mark by itself, then publish the results."
+      },
+      "ieltsOverview": {
+        "title": "See the overview",
+        "body": "Your courses, tests waiting for marks and students' progress."
+      },
+      "ieltsCourses": {
+        "title": "Run your courses",
+        "body": "Create a course with its dates, batch, teachers and timetable, and add students."
+      },
+      "ieltsStudents": {
+        "title": "Follow your students",
+        "body": "Each student's target bands, test date and progress."
+      },
+      "ieltsTests": {
+        "title": "Build and open tests",
+        "body": "Make practice sets and mocks, then open them for a batch."
+      },
+      "ieltsMarking": {
+        "title": "Mark Writing and Speaking",
+        "body": "Give bands for the answers waiting for a teacher."
+      },
+      "ieltsBandTables": {
+        "title": "Check the band tables",
+        "body": "How Listening and Reading scores turn into bands."
+      },
+      "ieltsMyCourses": {
+        "title": "See your courses",
+        "body": "Your course, its timetable and your teachers."
+      },
+      "ieltsMyTests": {
+        "title": "Take your tests",
+        "body": "Practice sets and mocks your teachers opened for you. Take mocks on a tablet or computer."
+      },
+      "ieltsProgress": {
+        "title": "Follow your progress",
+        "body": "Your bands over time, for each module."
+      },
+      "ieltsProfile": {
+        "title": "Set your target",
+        "body": "Your target bands and your test date."
+      },
+      "approveOrganizations": {
+        "title": "Approve organisations",
+        "body": "New schools and centres waiting for approval."
+      },
+      "teacherRequests": {
+        "title": "Answer teacher requests",
+        "body": "People who asked to teach on their own."
+      },
+      "plans": {
+        "title": "Manage plans",
+        "body": "Prices, features and limits of each plan."
+      },
+      "users": {
+        "title": "Find a user",
+        "body": "Look up any account on the platform."
+      },
+      "fees": {
+        "title": "Collect monthly fees",
+        "body": "Set each class's monthly fee, record payments and see who still owes."
+      }
+    },
+    "account": {
+      "title": "Your account",
+      "body": "Change your password and notifications, and sign out devices you no longer use, on the <link>Account</link> page. The language switch is at the top of every page."
+    },
+    "stuck": {
+      "title": "Can't find something?",
+      "school": "Ask your teacher or your school's office.",
+      "admin": "Ask your organisation's owner or admin. They decide which pages and features you get.",
+      "features": "Need a feature your plan doesn't have? Ask for it on <link>More features</link>.",
+      "none": "Support contact details are coming soon."
+    }
   }
 }
