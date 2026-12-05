@@ -567,6 +567,16 @@ const sidebarList: SideBarList[] = [
     feature: "attendance",
     image: <SidebarClassesIconSVG width={16} />,
   },
+  // Monthly fee collection (5 Dec 2026): a solo teacher's own students.
+  {
+    category: "Platform",
+    label: "fees",
+    route: "/fees",
+    role: ["TEACHER"],
+    personalWorkspaceOnly: true,
+    feature: "fees",
+    image: <SidebarResultsIconSVG width={16} />,
+  },
   {
     category: "Platform",
     label: "billing",
@@ -743,6 +753,16 @@ const sidebarList: SideBarList[] = [
     role: ["TEACHER"],
     memberRoles: ["OWNER", "ADMIN", "TEACHER"],
     image: <SidebarTestsIconSVG width={16} />,
+  },
+  // Monthly fee collection (5 Dec 2026): owners, admins and staff.
+  {
+    category: "Organization",
+    label: "fees",
+    route: "/fees",
+    role: ["TEACHER"],
+    memberRoles: ["OWNER", "ADMIN", "ASSISTANT"],
+    feature: "fees",
+    image: <SidebarResultsIconSVG width={16} />,
   },
   {
     category: "Organization",
