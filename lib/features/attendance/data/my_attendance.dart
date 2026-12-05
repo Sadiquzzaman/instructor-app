@@ -67,7 +67,8 @@ class MyClass {
   /// IN_PERSON or ONLINE.
   final String classType;
 
-  /// How attendance is kept (PAPER_REGISTER means on paper).
+  /// How attendance is kept (PAPER_REGISTER: on paper; ROLL_CALL: the
+  /// teacher calls the roll).
   final String mode;
 
   /// "09:00" style times of day.
@@ -80,7 +81,7 @@ class MyClass {
   final String state;
   final bool needsLocation;
 
-  /// CLOSED_DAY, CANCELLED, PAPER_REGISTER, NO_PIN or null.
+  /// CLOSED_DAY, CANCELLED, PAPER_REGISTER, ROLL_CALL, NO_PIN or null.
   final String? blocked;
   final bool canCheckIn;
   final AttendanceRecord? record;
@@ -93,7 +94,9 @@ class MyClass {
     if (blocked == 'CLOSED_DAY') return 'CLOSED_DAY';
     if (state == 'OPEN') return 'OPEN';
     if (state == 'UPCOMING') return 'UPCOMING';
-    return mode == 'PAPER_REGISTER' ? 'NOT_RECORDED' : 'ABSENT';
+    return mode == 'PAPER_REGISTER' || mode == 'ROLL_CALL'
+        ? 'NOT_RECORDED'
+        : 'ABSENT';
   }
 
   static MyClass? fromJson(Object? j) {

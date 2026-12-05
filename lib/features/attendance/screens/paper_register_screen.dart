@@ -150,7 +150,7 @@ class _PaperRegisterScreenState extends ConsumerState<PaperRegisterScreen> {
                         DropdownMenuItem(
                           value: s.id,
                           child: Text(
-                            '${s.name} · ${s.mode == 'PAPER_REGISTER' ? l10n.registerModePAPERREGISTER : l10n.registerModeSELFCHECKIN}',
+                            '${s.name} · ${registerModeName(l10n, s.mode)}',
                           ),
                         ),
                     ],

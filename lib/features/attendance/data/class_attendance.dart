@@ -65,6 +65,8 @@ class ClassSession {
     this.canCancel = false,
     this.canRestore = false,
     this.canChange = false,
+    this.canTakeRollCall = false,
+    this.rollCallTaken = false,
   });
 
   final String slotId;
@@ -82,7 +84,7 @@ class ClassSession {
   /// UPCOMING, OPEN or CLOSED (check-in).
   final String state;
 
-  /// CHECK_IN or PAPER_REGISTER.
+  /// CHECK_IN, PAPER_REGISTER or ROLL_CALL (the teacher calls the roll).
   final String mode;
 
   /// IN_PERSON or ONLINE.
@@ -96,6 +98,11 @@ class ClassSession {
   final bool canCancel;
   final bool canRestore;
   final bool canChange;
+
+  /// Roll-call classes (tes-taker #369): the roll can be taken or changed
+  /// now, and whether it has been.
+  final bool canTakeRollCall;
+  final bool rollCallTaken;
 
   static ClassSession? fromJson(Object? json) {
     if (json is! Map || json['slot_id'] is! String) return null;
@@ -143,6 +150,8 @@ class ClassSession {
       canCancel: json['can_cancel'] == true,
       canRestore: json['can_restore'] == true,
       canChange: json['can_change'] == true,
+      canTakeRollCall: json['can_take_roll_call'] == true,
+      rollCallTaken: json['roll_call_taken'] == true,
     );
   }
 }
@@ -312,6 +321,24 @@ class ClassAttendanceRepository {
         'status': status,
         'reason': reason,
         if (status == 'LATE') 'late_minutes': ?lateMinutes,
+      },
+    ),
+  );
+
+  /// Calls the roll (tes-taker #369): PRESENT or ABSENT for every student
+  /// of the class except those on approved leave, by student id.
+  Future<ClassSessionDetail> rollCall(
+    String slotId,
+    String date,
+    Map<String, String> marks,
+  ) async => _detail(
+    await _api.post(
+      '/attendance/sessions/$slotId/$date/roll-call',
+      data: {
+        'marks': [
+          for (final MapEntry(:key, :value) in marks.entries)
+            {'student_id': key, 'status': value},
+        ],
       },
     ),
   );

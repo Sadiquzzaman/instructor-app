@@ -202,6 +202,11 @@ void main() {
       c(_class('a', state: 'CLOSED', mode: 'PAPER_REGISTER')).status,
       'NOT_RECORDED',
     );
+    // A roll-call class the teacher has not taken (tes-taker #369).
+    expect(
+      c(_class('a', state: 'CLOSED', mode: 'ROLL_CALL')).status,
+      'NOT_RECORDED',
+    );
     expect(c(_class('a', blocked: 'CANCELLED')).status, 'CANCELLED');
     expect(
       c(_class('a', record: {'status': 'LEAVE'}, blocked: 'CLOSED_DAY')).status,
@@ -339,6 +344,48 @@ void main() {
       findsOneWidget,
     );
     expect(reads, 2);
+  });
+
+  testWidgets('roll call: the teacher marks, no check-in button', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      _api(
+        today: (_) => ok(
+          _today(
+            classes: [
+              _class(
+                'roll',
+                canCheckIn: false,
+                blocked: 'ROLL_CALL',
+                mode: 'ROLL_CALL',
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(
+      _row('roll', find.text(_en.myAttendanceBlockedROLLCALL)),
+      findsOneWidget,
+    );
+    expect(_row('roll', find.text(_en.myAttendanceCheckIn)), findsNothing);
+  });
+
+  testWidgets('roll call: a check-in refused says the teacher marks it', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      _api(checkIn: (_) => apiError(409, code: 'ATTENDANCE_CHECKIN_ROLL_CALL')),
+    );
+    await tester.tap(_row('online', find.text(_en.myAttendanceCheckIn)));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(_en.myAttendanceErrorsATTENDANCECHECKINROLLCALL),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the month: rate, counts, marks; months move', (tester) async {
