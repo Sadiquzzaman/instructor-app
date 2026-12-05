@@ -1,6 +1,56 @@
 # Instructor app — status report
 
-**Updated 24 Nov 2026** (first written 23 Nov) for the owner and the backend session. Checked against the code, the pull requests, CI, the published test builds, a fresh test run, and a walk of every role on beta with a release build. Where something isn't known, the report says so. The day-to-day log stays in [STATUS.md](STATUS.md). How to make a store build is in [RELEASING.md](RELEASING.md).
+**Updated 6 Dec 2026 for version 0.2.0** (§0). Sections 1–7 describe 0.1.0 as of 24 Nov; §8 is current.
+
+## 0. Version 0.2.0 (5–6 Dec 2026)
+
+**What changed:** the app catches up with the server's November changes.
+
+| PR | What | Server |
+| --- | --- | --- |
+| #123 | The web's menu and texts refreshed (fees, help) | |
+| #124 | Help opens `<site>/help` in the browser | |
+| #125 | Account → Delete account: explains what happens, then checks a password or SMS code; owners hand over first | tes-taker#364 |
+| #126 | Features a workspace has switched off say "Not in your plan" (or ask the owner), never "try again"; Features page to ask for one | tes-taker#368 |
+| #127 | Roll call for teachers, in both of the web's ways (tick who's absent, or mark each student); roll-call classes in setup, reports and the paper register | tes-taker#369 |
+| #128 | Monthly fees for owners, admins and staff: the sheet by class and month, full and part payments (cash, bKash, Nagad, …), void with a reason, discounts and waivers, setting the fee, SMS reminders. Records only: nothing is bought or sold in the app | tes-taker#370 |
+| #129 | Flow tests for deletion and roll call; the beta walk tool | |
+| #130 | Someone in no school sees "Open an organisation first" instead of an error (found by the walk: demo.student6) | |
+| #131 | Store guides: Play Console, iOS, release notes in Bangla and English | |
+| #132 | Version 0.2.0 | |
+| #133 | The walk loads the plan first and recognises the no-school page | |
+
+**Tests:**
+- 827 automated tests, all passing: 590 widget tests, 208 unit tests, 108 test files.
+- 20 flows on the fake server, in 5 files: deletion; roll call, both ways; fees with pay, part pay, void, discount and reminders.
+- Every new screen is tested in Bangla and English, at 360 dp and tablet size, with the feature switched off, and for each refusal code the server sends.
+- `flutter analyze`: no issues. CI is green on every PR: format, analyze, tests and the unsigned iOS build.
+
+**Beta walk ([BETA-WALK-0.2.0.md](BETA-WALK-0.2.0.md)):**
+- All 24 accounts the brief names, every menu page plus Account, Notifications, Help and Features.
+- Two sizes: phone (360 dp) in English, and tablet (1280 dp) in Bangla.
+- **984 page checks: 968 OK and 16 "no school" (expected for demo.student6); 0 errors, 0 crashes, 0 layout overflows.**
+- The walk runs a debug build, because Flutter can't drive a release build. The release APK (test build 150) was installed and spot-checked: sign-in, the owner home and Fees.
+
+**Bugs found and fixed during 0.2.0:**
+- A person with no school saw "try again" errors on 8 pages (#130).
+- The error view needed the app's providers even for non-API errors (#130).
+- The walk tool missed plan-gated pages on phones and counted the no-school page as an error (#133).
+
+**Not done, or not checked:**
+- **Fee payments, roll-call saves and deletion were not used on beta.** They are tested on the fake server and walked on beta (pages load), but Demo School has no fee plan or roll-call class, and there are no throwaway accounts to delete (tes-taker#374). Nothing was written to beta's shared demo data.
+- **Showing REJECTED feature requests** waits on tes-taker#373.
+- Still not checked: a real phone and an iPhone.
+- **The store .aab** can't be signed until the owner adds the upload-key secrets (§8).
+- **The beta test password:** during the release-APK check, part of the demo accounts' shared password appeared once in an emulator screenshot that I viewed. The screenshot was deleted and nothing was committed or posted, but the owner should change that password (§8).
+
+**Honest estimate:** about 85% of the way to a store release.
+- The code, tests and beta checks for 0.2.0 are done.
+- What's left is mostly people's work: store accounts, the upload key secrets, the privacy details and #359, the real-phone and iPhone checks, and testers.
+
+---
+
+The rest of this report was **updated 24 Nov 2026** (first written 23 Nov) for the owner and the backend session. Checked against the code, the pull requests, CI, the published test builds, a fresh test run, and a walk of every role on beta with a release build. Where something isn't known, the report says so. The day-to-day log stays in [STATUS.md](STATUS.md). How to make a store build is in [RELEASING.md](RELEASING.md).
 
 ## 1. Summary
 
@@ -211,17 +261,24 @@ GitHub Actions added on 24 Nov: `actions/upload-artifact` v7.0.2 (MIT), for the 
 
 ## 8. Steps left for people
 
+Updated 6 Dec for 0.2.0. The full store steps are in [store/play-console.md](store/play-console.md) and [store/ios-appstore.md](store/ios-appstore.md).
+
 **Owner**
-1. Create the Google Play Console and Apple Developer accounts.
-2. Back up the upload key and add its four GitHub secrets (RELEASING §2).
-3. Approve or edit `docs/PRIVACY-DRAFT.md` (fill in the blanks), the listing texts, and the target-age choice in `docs/store/data-safety.md` §4.
-4. Install the newest test build on a real Android phone and walk each role (camera, check-in, a test, chat, IELTS Listening and Speaking).
-5. When production is live, set `APP_ENV=production`, and make reviewer demo accounts on production.
+1. **Developer accounts.** Recommended: Google Play and Apple as an **organisation** (D-U-N-S number, free, 1–4 weeks; one number works for both stores). A new *personal* Play account must run a closed test with 12 testers for 14 days before it can publish.
+2. **Upload key.** Back it up off this computer and add its four `ANDROID_UPLOAD_*` GitHub secrets (RELEASING §2). As of 6 Dec they aren't there, so **Store release can't sign the .aab yet**. Then run Actions → Store release on `main` and upload the .aab to internal testing.
+3. **Privacy details for tes-taker#359:** company address, support email, hosting company and country, SMS provider, and how long data is kept (see the [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md) notes). Also the target age ([store/data-safety.md](store/data-safety.md) §4) and approving the listing texts.
+4. **Testers:** an email list for internal testing (12 or more people for 14 days if the account is personal).
+5. **Real-phone walk:** install test build 150 or newer on a real Android phone and walk each role: camera, check-in, a test, chat, fees, roll call, IELTS Listening and Speaking.
+6. **Change the beta test password** shared by the demo accounts (see the 0.2.0 report). Then update the local `beta.env`.
+7. When production is live: set `APP_ENV=production`, and make reviewer demo accounts on production.
 
 **Jubaer (Mac)**
-1. `flutter build ios`, then run on an iPhone set to Bangla. Check the permission prompts (camera, location, microphone, photos), the Bangla text menus, IELTS audio and recording.
-2. Take iPhone screenshots for the App Store.
+1. **Signing:** join the owner's Apple team and turn on automatic signing for `academy.instructor.app` ([store/ios-appstore.md](store/ios-appstore.md) §2).
+2. **iPhone check:** go through the checklist in §3 of the same guide: the back gesture, roll call, fees, permissions, Bangla, iPhone SE and iPad.
+3. **TestFlight:** run `flutter build ipa --release --dart-define=APP_ENV=beta --build-number=<N>`, then upload it and answer export compliance.
+4. Take iPhone screenshots for the App Store.
 
 **Backend**
-1. #358 account deletion, then #359 the two web pages. Then the app adds its Delete account screen.
-2. #361 `assetlinks.json`; #360 a branch-manager demo account.
+1. #359: the public privacy and account-deletion pages. Both stores need these links.
+2. #373: let people see their own feature requests, including REJECTED ones.
+3. #374: beta data, so that fees, roll call and deletion can be used on beta and not only on the fake server.
