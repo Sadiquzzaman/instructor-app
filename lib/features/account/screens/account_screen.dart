@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:instructor_app/core/api/api_error_text.dart';
 import 'package:instructor_app/core/api/api_exception.dart';
 import 'package:instructor_app/core/l10n/l10n.dart';
+import 'package:instructor_app/core/routing/app_routes.dart';
 import 'package:instructor_app/core/theme/app_colors.dart';
 import 'package:instructor_app/core/theme/app_metrics.dart';
 import 'package:instructor_app/core/time/org_time.dart';
@@ -38,6 +40,8 @@ class AccountScreen extends ConsumerWidget {
             _NotificationsCard(),
             SizedBox(height: AppSpacing.lg),
             _DevicesCard(),
+            SizedBox(height: AppSpacing.lg),
+            _DeleteAccountCard(),
           ],
         ),
       ),
@@ -779,6 +783,29 @@ class _DevicesCard extends ConsumerWidget {
               );
             },
           ),
+    );
+  }
+}
+
+/// Opens Account → Delete account (tes-taker #364).
+class _DeleteAccountCard extends StatelessWidget {
+  const _DeleteAccountCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return _Section(
+      title: l10n.appDeleteTitle,
+      intro: l10n.appDeleteCardBody,
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: AppButton(
+          key: const Key('account-delete'),
+          label: l10n.appDeleteTitle,
+          variant: AppButtonVariant.danger,
+          onPressed: () => context.push(AppRoutes.accountDelete),
+        ),
+      ),
     );
   }
 }

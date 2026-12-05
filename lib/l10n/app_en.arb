@@ -10207,5 +10207,51 @@
   "appTestEditOnWebsite": "Edit on the website",
   "appIeltsPartFormatted": "This text has formatting the app can't edit yet, so it is shown as it is. Edit it on the website.",
   "appHelpBody": "Guides for what you can do in Instructor, for your role, in Bangla and English. They open on the website; sign in there if it asks.",
-  "appHelpOpen": "Open Help"
+  "appHelpOpen": "Open Help",
+  "appDeleteTitle": "Delete account",
+  "appDeleteCardBody": "Remove your account from Instructor. Your school keeps your marks and attendance.",
+  "appDeleteIntro": "This can't be undone. Please read what happens first.",
+  "appDeleteWhatTitle": "What happens",
+  "appDeleteWhatName": "Your name becomes \"Deleted user\", and your email and phone number are removed.",
+  "appDeleteWhatLeave": "You leave your classes and organisations. If you teach on your own, your own workspace closes.",
+  "appDeleteWhatKept": "Marks, attendance, hand-ins and messages stay with your school under \"Deleted user\".",
+  "appDeleteWhatSignOut": "Every device is signed out. You can sign up again later with the same phone or email, as a new, empty account.",
+  "appDeleteOwnerTitle": "Hand over your organisation first",
+  "appDeleteOwnerBody": "You own {organizations}. An owner can't delete their account in the app yet. Please contact Instructor support to hand the organisation over first.",
+  "@appDeleteOwnerBody": {
+    "placeholders": {
+      "organizations": {
+        "type": "String"
+      }
+    }
+  },
+  "appDeleteConfirmWith": "Confirm it's you",
+  "appDeleteUsePassword": "With my password",
+  "appDeleteUseCode": "With a code sent to my phone",
+  "appDeletePassword": "Password",
+  "appDeletePasswordHint": "Your current password",
+  "appDeleteSendCode": "Send the code",
+  "appDeleteCodeSent": "We sent a code to {phone}. It works for 5 minutes.",
+  "@appDeleteCodeSent": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "appDeleteCode": "Code",
+  "appDeleteCodeHint": "The code from the SMS",
+  "appDeleteResend": "Send a new code",
+  "appDeleteReason": "Why are you leaving? (optional)",
+  "appDeleteReasonHint": "It helps us improve Instructor.",
+  "appDeleteUnderstand": "I understand that this can't be undone.",
+  "appDeleteSubmit": "Delete my account",
+  "appDeleteDialogTitle": "Delete your account?",
+  "appDeleteDialogBody": "You'll be signed out on every device. This can't be undone.",
+  "appDeleteNeedPassword": "Enter your password.",
+  "appDeleteNeedCode": "Enter the code from the SMS.",
+  "appDeleteWrongPassword": "That password is not right.",
+  "appDeleteLocked": "Too many wrong tries. Please wait up to 15 minutes, then try again.",
+  "appDeleteFailed": "Could not delete the account. Please try again.",
+  "appDeleteDone": "Your account has been deleted."
 }

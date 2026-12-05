@@ -12,6 +12,7 @@ abstract final class AppRoutes {
   static const joinTest = '/join/test';
   static const notifications = '/notifications';
   static const account = '/account';
+  static const accountDelete = '/account/delete';
   static const features = '/features';
   static const help = '/help';
   static const today = '/today';
