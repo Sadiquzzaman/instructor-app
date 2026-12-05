@@ -91,9 +91,30 @@ class ErrorView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final e = error;
+    // The session only matters for an API refusal (and is read only then,
+    // so the view also works outside the app's providers).
+    final session = e is ApiException ? ref.watch(sessionProvider) : null;
+    // Signed in with no school (an individual student or teacher): the
+    // server refuses school pages with 403 "Choose a workspace first". Say
+    // so, as the web's workspace gate does, instead of offering a retry.
+    if (e is ApiException &&
+        e.statusCode == 403 &&
+        !e.isFeatureLocked &&
+        session != null &&
+        !session.isOrganization &&
+        session.contextType != 'personal_teacher') {
+      final l10n = context.l10n;
+      return _StateLayout(
+        key: const Key('no-workspace'),
+        icon: Icons.apartment_outlined,
+        iconColor: AppColors.of(context).inkMuted,
+        title: l10n.organizationGateNoWorkspaceTitle,
+        message: l10n.organizationGateNoWorkspace,
+      );
+    }
     if (e is ApiException && e.isFeatureLocked) {
       final l10n = context.l10n;
-      final manage = ref.watch(sessionProvider)?.canManagePlan ?? false;
+      final manage = session?.canManagePlan ?? false;
       return _StateLayout(
         key: const Key('feature-locked'),
         icon: Icons.lock_outline,
