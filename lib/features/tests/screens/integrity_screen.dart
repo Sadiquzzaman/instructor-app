@@ -108,6 +108,7 @@ class IntegrityScreen extends ConsumerWidget {
                   SizedBox(
                     height: 300,
                     child: ErrorView(
+                      error: e,
                       title: e is ApiException && e.statusCode == 403
                           ? l10n.integrityNotAllowed
                           : l10n.integrityLoadFailed,
@@ -330,7 +331,8 @@ class _StudentIntegrityScreenState
           child: report.when(
             skipLoadingOnReload: true,
             loading: () => LoadingView(semanticsLabel: l10n.integrityTitle),
-            error: (_, _) => ErrorView(
+            error: (e, _) => ErrorView(
+              error: e,
               title: l10n.integrityLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(studentIntegrityProvider(_key)),

@@ -267,6 +267,7 @@ class _MyAttendanceScreenState extends ConsumerState<MyAttendanceScreen> {
             SizedBox(
               height: 260,
               child: ErrorView(
+                error: today.error,
                 title: l10n.myAttendanceLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(myTodayProvider),
@@ -457,6 +458,7 @@ class _MyAttendanceScreenState extends ConsumerState<MyAttendanceScreen> {
             SizedBox(
               height: 260,
               child: ErrorView(
+                error: calendar.error,
                 title: l10n.myAttendanceLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(myCalendarProvider(_month)),

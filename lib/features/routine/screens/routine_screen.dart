@@ -49,7 +49,8 @@ class _RoutineScreenState extends ConsumerState<RoutineScreen> {
         constraints: const BoxConstraints(maxWidth: 720),
         child: routine.when(
           loading: () => LoadingView(semanticsLabel: l10n.routineTitle),
-          error: (_, _) => ErrorView(
+          error: (e, _) => ErrorView(
+            error: e,
             title: l10n.routineLoadFailed,
             retryLabel: l10n.uiErrorRetry,
             onRetry: () => ref.invalidate(routineProvider),

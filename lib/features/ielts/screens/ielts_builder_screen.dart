@@ -184,6 +184,7 @@ class _IeltsBuilderScreenState extends ConsumerState<IeltsBuilderScreen> {
         .when(
           loading: () => LoadingView(semanticsLabel: l10n.ieltsTestsPageTitle),
           error: (e, _) => ErrorView(
+            error: e,
             title: e is ApiException && e.statusCode == 404
                 ? l10n.ieltsBuilderNotFound
                 : e is ApiException && e.statusCode == 403

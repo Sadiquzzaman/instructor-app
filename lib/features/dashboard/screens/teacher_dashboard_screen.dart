@@ -76,10 +76,11 @@ class TeacherDashboardScreen extends ConsumerWidget {
                     child: LoadingView(semanticsLabel: l10n.navDashboard),
                   ),
                 ],
-                error: (_, _) => [
+                error: (e, _) => [
                   SizedBox(
                     height: 320,
                     child: ErrorView(
+                      error: e,
                       title: l10n.dashboardLoadFailed,
                       retryLabel: l10n.uiErrorRetry,
                       onRetry: () => ref.invalidate(teacherDashboardProvider),

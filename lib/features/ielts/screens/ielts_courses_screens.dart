@@ -151,6 +151,7 @@ class _IeltsCoursesScreenState extends ConsumerState<IeltsCoursesScreen> {
               loading: () =>
                   LoadingView(semanticsLabel: l10n.ieltsCoursesTitle),
               error: (e, _) => ErrorView(
+                error: e,
                 title: l10n.ieltsCoursesLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(ieltsCoursesProvider),
@@ -564,6 +565,7 @@ class MyIeltsCoursesScreen extends ConsumerWidget {
               loading: () =>
                   LoadingView(semanticsLabel: l10n.ieltsCoursesMyTitle),
               error: (e, _) => ErrorView(
+                error: e,
                 title: l10n.ieltsCoursesLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(ieltsCoursesProvider),

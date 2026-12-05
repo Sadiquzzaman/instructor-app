@@ -71,6 +71,7 @@ class _ClassDiscussionsState extends ConsumerState<ClassDiscussions> {
                 title: ref.levels(context, l10n.discussionsSubjectsForbidden),
               )
             : ErrorView(
+                error: e,
                 title: l10n.discussionsSubjectsFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () =>
@@ -331,6 +332,7 @@ class _FeedState extends ConsumerState<_Feed> {
                     title: l10n.discussionsPostsForbidden,
                   )
                 : ErrorView(
+                    error: error,
                     title: ref.levels(context, l10n.discussionsPostsFailed),
                     retryLabel: l10n.uiErrorRetry,
                     onRetry: _load,
@@ -943,6 +945,7 @@ class _PrivateMessagesState extends ConsumerState<_PrivateMessages> {
                 title: l10n.discussionsConversationsForbidden,
               )
             : ErrorView(
+                error: e,
                 title: l10n.discussionsConversationsFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: _loadConversations,

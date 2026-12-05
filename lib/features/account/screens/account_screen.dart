@@ -98,6 +98,7 @@ class _ProfileCard extends ConsumerWidget {
               child: Center(child: CircularProgressIndicator()),
             ),
             error: (e, _) => ErrorView(
+              error: e,
               title: l10n.accountLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(profileProvider),
@@ -379,6 +380,7 @@ class _NotificationsCardState extends ConsumerState<_NotificationsCard> {
               child: Center(child: CircularProgressIndicator()),
             ),
             error: (e, _) => ErrorView(
+              error: e,
               title: l10n.notificationsPrefsLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(notificationPrefsProvider),
@@ -518,6 +520,7 @@ class _TeacherRequestCardState extends ConsumerState<_TeacherRequestCard> {
         child: request.when(
           loading: () => const LinearProgressIndicator(),
           error: (e, _) => ErrorView(
+            error: e,
             title: apiErrorText(l10n, e),
             retryLabel: l10n.uiErrorRetry,
             onRetry: () => ref.invalidate(teacherRequestProvider),
@@ -659,6 +662,7 @@ class _DevicesCard extends ConsumerWidget {
               child: Center(child: CircularProgressIndicator()),
             ),
             error: (e, _) => ErrorView(
+              error: e,
               title: l10n.accountDevicesLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(devicesProvider),

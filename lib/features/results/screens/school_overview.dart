@@ -108,6 +108,7 @@ class SchoolOverviewView extends ConsumerWidget {
       error: (e, _) => SizedBox(
         height: 240,
         child: ErrorView(
+          error: e,
           title: l10n.performanceLoadFailed,
           retryLabel: l10n.uiErrorRetry,
           onRetry: () => ref.invalidate(schoolOverviewProvider(key)),

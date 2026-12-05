@@ -74,7 +74,8 @@ class _LeaveScreenState extends ConsumerState<LeaveScreen> {
         constraints: const BoxConstraints(maxWidth: 720),
         child: mine.when(
           loading: () => LoadingView(semanticsLabel: l10n.leaveTitle),
-          error: (_, _) => ErrorView(
+          error: (e, _) => ErrorView(
+            error: e,
             title: l10n.leaveLoadFailed,
             retryLabel: l10n.uiErrorRetry,
             onRetry: () => ref.invalidate(myLeaveProvider),
@@ -205,10 +206,11 @@ class _LeaveScreenState extends ConsumerState<LeaveScreen> {
             child: LoadingView(semanticsLabel: l10n.leaveTabsApprovals),
           ),
         ],
-        error: (_, _) => [
+        error: (e, _) => [
           SizedBox(
             height: 260,
             child: ErrorView(
+              error: e,
               title: l10n.leaveLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(leaveApprovalsProvider(_filter)),

@@ -128,10 +128,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   child: LoadingView(semanticsLabel: l10n.calendarTitle),
                 ),
               ],
-              error: (_, _) => [
+              error: (e, _) => [
                 SizedBox(
                   height: 300,
                   child: ErrorView(
+                    error: e,
                     title: l10n.calendarLoadFailed,
                     retryLabel: l10n.uiErrorRetry,
                     onRetry: () => ref.invalidate(calendarFeedProvider(_range)),

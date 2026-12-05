@@ -337,6 +337,7 @@ class _IeltsExaminerScreenState extends ConsumerState<IeltsExaminerScreen> {
         .when(
           loading: () => LoadingView(semanticsLabel: l10n.ieltsSpeakingMarks),
           error: (e, _) => ErrorView(
+            error: e,
             title: e is ApiException && e.statusCode == 409
                 ? l10n.ieltsSpeakingNotHandedIn
                 : l10n.ieltsSpeakingLoadFailed,

@@ -11,6 +11,7 @@ import 'package:instructor_app/core/time/org_time.dart';
 import 'package:instructor_app/core/widgets/state_views.dart';
 import 'package:instructor_app/features/notifications/data/notifications_repository.dart';
 import 'package:instructor_app/features/notifications/state/inbox_controller.dart';
+import 'package:instructor_app/features/shell/data/entitlements.dart';
 
 /// The inbox (the web's bell panel): newest first, unread marked, more on
 /// scroll, "Mark all as read". Opening an item marks it read and, when the
@@ -44,6 +45,9 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
   Future<void> _open(InboxItem item) async {
     await ref.read(inboxProvider.notifier).markRead(item);
     final link = item.link;
+    // A feature request was approved or rejected (feature_request.granted /
+    // .rejected, tes-taker #368): what the plan allows may have changed.
+    if (link == AppRoutes.features) ref.invalidate(entitlementsProvider);
     if (link != null && AppRoutes.isAppPage(link) && mounted) {
       context.go(link);
     }
@@ -94,6 +98,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
           child: inbox.when(
             loading: () => LoadingView(semanticsLabel: l10n.uiLoading),
             error: (e, _) => ErrorView(
+              error: e,
               title: l10n.uiErrorTitle,
               message: apiErrorText(l10n, e),
               retryLabel: l10n.uiErrorRetry,

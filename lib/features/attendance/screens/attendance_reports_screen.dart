@@ -50,6 +50,7 @@ Widget _failure(
     return EmptyView(icon: Icons.lock_outline, title: l10n.featuresLockedTitle);
   }
   return ErrorView(
+    error: e,
     title: l10n.reportsLoadFailed,
     message: _reportError(ref, context, e),
     retryLabel: l10n.uiErrorRetry,

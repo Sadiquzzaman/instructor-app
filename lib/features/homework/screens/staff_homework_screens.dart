@@ -220,6 +220,7 @@ class _StaffHomeworkListScreenState
                             title: l10n.featuresLockedTitle,
                           )
                         : ErrorView(
+                            error: e,
                             title: l10n.homeworkLoadFailed,
                             retryLabel: l10n.uiErrorRetry,
                             onRetry: () => ref.invalidate(
@@ -467,6 +468,7 @@ class _StaffHomeworkDetailScreenState
                         title: l10n.homeworkNotFound,
                       )
                     : ErrorView(
+                        error: e,
                         title: l10n.homeworkLoadFailed,
                         retryLabel: l10n.uiErrorRetry,
                         onRetry: () =>

@@ -96,10 +96,11 @@ class MarksScreen extends ConsumerWidget {
             child: LoadingView(semanticsLabel: l10n.marksMyTitle),
           ),
         ],
-        error: (_, _) => [
+        error: (e, _) => [
           SizedBox(
             height: 280,
             child: ErrorView(
+              error: e,
               title: l10n.marksLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(myPaperResultsProvider),
@@ -287,10 +288,11 @@ class PerformanceScreen extends ConsumerWidget {
             child: LoadingView(semanticsLabel: l10n.performanceMyTitle),
           ),
         ],
-        error: (_, _) => [
+        error: (e, _) => [
           SizedBox(
             height: 280,
             child: ErrorView(
+              error: e,
               title: l10n.performanceLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(provider),
@@ -439,10 +441,11 @@ class ReportCardsScreen extends ConsumerWidget {
             child: LoadingView(semanticsLabel: l10n.reportCardsMyTitle),
           ),
         ],
-        error: (_, _) => [
+        error: (e, _) => [
           SizedBox(
             height: 280,
             child: ErrorView(
+              error: e,
               title: l10n.reportCardsLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(myReportCardsProvider),
@@ -516,7 +519,8 @@ class ReportCardScreen extends ConsumerWidget {
         constraints: const BoxConstraints(maxWidth: 720),
         child: card.when(
           loading: () => LoadingView(semanticsLabel: l10n.reportCardTitle),
-          error: (_, _) => ErrorView(
+          error: (e, _) => ErrorView(
+            error: e,
             title: l10n.reportCardsLoadFailed,
             retryLabel: l10n.uiErrorRetry,
             onRetry: () => ref.invalidate(reportCardProvider(id)),

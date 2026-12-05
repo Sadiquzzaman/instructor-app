@@ -171,6 +171,7 @@ class _HolidaysScreenState extends ConsumerState<HolidaysScreen> {
                 SizedBox(
                   height: 240,
                   child: ErrorView(
+                    error: e,
                     title: l10n.holidaysLoadFailed,
                     retryLabel: l10n.uiErrorRetry,
                     onRetry: () => ref.invalidate(holidaysProvider(_year)),

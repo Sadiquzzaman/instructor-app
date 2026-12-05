@@ -202,6 +202,7 @@ class BranchesScreen extends ConsumerWidget {
                 SizedBox(
                   height: 280,
                   child: ErrorView(
+                    error: e,
                     title: l10n.branchesLoadFailed,
                     retryLabel: l10n.uiErrorRetry,
                     onRetry: () => ref.invalidate(branchesProvider),

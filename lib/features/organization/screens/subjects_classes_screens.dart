@@ -194,6 +194,7 @@ class OrgSubjectsScreen extends ConsumerWidget {
                 SizedBox(
                   height: 280,
                   child: ErrorView(
+                    error: e,
                     title: e is ApiException
                         ? apiErrorText(l10n, e)
                         : l10n.uiErrorTitle,
@@ -444,6 +445,7 @@ class OrgClassesScreen extends ConsumerWidget {
                 SizedBox(
                   height: 280,
                   child: ErrorView(
+                    error: e,
                     title: e is ApiException
                         ? apiErrorText(l10n, e)
                         : l10n.uiErrorTitle,

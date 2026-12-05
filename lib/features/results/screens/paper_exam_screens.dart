@@ -120,6 +120,7 @@ class StaffMarksScreen extends ConsumerWidget {
                             title: l10n.featuresLockedTitle,
                           )
                         : ErrorView(
+                            error: e,
                             title: l10n.marksLoadFailed,
                             retryLabel: l10n.uiErrorRetry,
                             onRetry: () => ref.invalidate(paperExamsProvider),
@@ -761,6 +762,7 @@ class _PaperMarksScreenState extends ConsumerState<PaperMarksScreen> {
             ? _page(g)
             : loaded.hasError
             ? ErrorView(
+                error: loaded.error,
                 title: l10n.marksLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(paperMarksProvider(widget.id)),

@@ -43,6 +43,7 @@ class EditTestScreen extends ConsumerWidget {
                   message: l10n.testsDetailsNotFoundDetail,
                 )
               : ErrorView(
+                  error: e,
                   title: l10n.testsResultsFailed,
                   retryLabel: l10n.uiErrorRetry,
                   onRetry: () => ref.invalidate(examForEditProvider(id)),
