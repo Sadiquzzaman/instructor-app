@@ -11,6 +11,7 @@ class DateField extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.min,
+    this.max,
     this.error,
     super.key,
   });
@@ -18,6 +19,9 @@ class DateField extends StatelessWidget {
   final String label;
   final String? value;
   final String? min;
+
+  /// The last day that can be picked (default: six years ahead).
+  final String? max;
   final String? error;
   final ValueChanged<String> onChanged;
 
@@ -33,9 +37,15 @@ class DateField extends StatelessWidget {
     final current = value != null ? DateTime.parse(value!) : DateTime.now();
     final picked = await showDatePicker(
       context: context,
-      initialDate: current.isBefore(first) ? first : current,
+      initialDate: current.isBefore(first)
+          ? first
+          : (max != null && current.isAfter(DateTime.parse(max!))
+                ? DateTime.parse(max!)
+                : current),
       firstDate: first,
-      lastDate: DateTime(DateTime.now().year + 6),
+      lastDate: max != null
+          ? DateTime.parse(max!)
+          : DateTime(DateTime.now().year + 6),
     );
     if (picked != null) onChanged(format(picked));
   }

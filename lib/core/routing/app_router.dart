@@ -16,6 +16,7 @@ import 'package:instructor_app/features/calendar/screens/calendar_screen.dart';
 import 'package:instructor_app/features/chat/screens/chat_screens.dart';
 import 'package:instructor_app/features/classes/screens/classes_screen.dart';
 import 'package:instructor_app/features/help/help_screen.dart';
+import 'package:instructor_app/features/fees/screens/fees_screen.dart';
 import 'package:instructor_app/features/homework/screens/homework_detail_screen.dart';
 import 'package:instructor_app/features/homework/screens/homework_list_screen.dart';
 import 'package:instructor_app/features/homework/screens/plagiarism_screens.dart';
@@ -219,6 +220,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: AppRoutes.attendanceRegister,
             builder: (context, state) => const PaperRegisterScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.fees,
+            builder: (context, state) => const FeesScreen(),
           ),
           GoRoute(
             path: AppRoutes.leave,

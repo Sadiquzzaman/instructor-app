@@ -28,7 +28,7 @@
     "attachTakePhoto": "Take a photo",
     "attachChoosePhotos": "Choose photos from the gallery",
     "attachChooseFile": "Choose a file",
-    "attachUploading": "Uploading… {percent, number}%",
+    "attachUploading": "Uploadingâ¦ {percent, number}%",
     "attachFailed": "Upload failed. Please try again.",
     "attachRetry": "Upload again",
     "attachTypeNotAllowed": "{name} can't be added: this type of file isn't allowed here.",
@@ -104,6 +104,7 @@
     "deleteWrongPassword": "That password is not right.",
     "deleteLocked": "Too many wrong tries. Please wait up to 15 minutes, then try again.",
     "deleteFailed": "Could not delete the account. Please try again.",
-    "deleteDone": "Your account has been deleted."
+    "deleteDone": "Your account has been deleted.",
+    "feesTaka": "৳{amount}"
   }
 }
