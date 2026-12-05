@@ -13,6 +13,7 @@ abstract final class AppRoutes {
   static const notifications = '/notifications';
   static const account = '/account';
   static const features = '/features';
+  static const help = '/help';
   static const today = '/today';
   static const dashboard = '/dashboard';
   static const myAttendance = '/my-attendance';
@@ -120,6 +121,7 @@ abstract final class AppRoutes {
     notifications,
     account,
     features,
+    help,
   };
 
   /// Built pages with an id at the end, as the web names them.
