@@ -34,6 +34,7 @@ import 'package:instructor_app/core/routing/app_router.dart';
 import 'package:instructor_app/core/widgets/state_views.dart';
 import 'package:instructor_app/features/auth/data/auth_repository.dart';
 import 'package:instructor_app/features/auth/screens/login_screen.dart';
+import 'package:instructor_app/features/shell/data/entitlements.dart';
 import 'package:instructor_app/features/shell/menu/menu_panel.dart';
 import 'package:instructor_app/features/shell/screens/not_yet_screen.dart';
 
@@ -109,7 +110,8 @@ void main() {
             'WALK|$email|${width.round()}|$_language|$route|$result|'
             '${detail.replaceAll('|', '/').replaceAll('\n', ' ')}',
           );
-          result == 'OK' || result == 'LOCKED' ? ok++ : bad++;
+          const fine = {'OK', 'LOCKED', 'NO_WORKSPACE'};
+          fine.contains(result) ? ok++ : bad++;
         }
 
         if (c.read(sessionProvider) != null) {
@@ -131,6 +133,10 @@ void main() {
         }
         // Wait for the plan, so the menu is the one the person sees.
         await _settle(tester, seconds: 10);
+        // On a phone nothing has asked for the plan yet (the drawer is shut),
+        // so ask for it here, or the menu leaves out plan-gated pages.
+        await c.read(entitlementsProvider.future);
+        await tester.pump();
         final routes = <String>{
           for (final s in c.read(visibleMenuProvider))
             for (final e in s.entries) ...[
@@ -152,6 +158,12 @@ void main() {
             log(route, 'NOT_YET');
           } else if (locked.evaluate().isNotEmpty) {
             log(route, 'LOCKED');
+          } else if (find
+              .byKey(const Key('no-workspace'))
+              .evaluate()
+              .isNotEmpty) {
+            // Expected for someone in no school: "open an organisation first".
+            log(route, 'NO_WORKSPACE');
           } else if (find.byType(ErrorView).evaluate().isNotEmpty) {
             log(route, 'ERROR', _visibleText(tester));
           } else if (find.byType(LoadingView).evaluate().isNotEmpty) {
