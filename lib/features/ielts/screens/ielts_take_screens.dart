@@ -180,6 +180,8 @@ class _MyIeltsTestsScreenState extends ConsumerState<MyIeltsTestsScreen> {
             .when(
               loading: () => LoadingView(semanticsLabel: l10n.ieltsTakeMyTitle),
               error: (e, _) => ErrorView(
+                error: e,
+                lockedTitle: l10n.ieltsTestsNotAvailable,
                 title: e is ApiException && e.statusCode == 403
                     ? l10n.ieltsTestsNotAvailable
                     : l10n.ieltsTakeLoadFailed,
@@ -496,6 +498,7 @@ class _IeltsAttemptScreenState extends ConsumerState<IeltsAttemptScreen> {
     if (_error != null) {
       final e = _error;
       return ErrorView(
+        error: e,
         title: e is ApiException && e.statusCode == 404
             ? l10n.ieltsTakeNotFound
             : l10n.ieltsTakeLoadFailed,

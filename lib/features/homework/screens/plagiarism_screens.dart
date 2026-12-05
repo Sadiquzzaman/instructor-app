@@ -44,6 +44,8 @@ String _decision(AppLocalizations l10n, String d) =>
 Widget _failure(BuildContext context, Object e, VoidCallback retry) {
   final l10n = context.l10n;
   return ErrorView(
+    error: e,
+    lockedTitle: l10n.plagiarismNotAvailable,
     title: e is ApiException && e.statusCode == 403
         ? l10n.plagiarismNotAvailable
         : l10n.plagiarismLoadFailed,

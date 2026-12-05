@@ -232,6 +232,7 @@ class _HomeworkReviewSectionState extends ConsumerState<HomeworkReviewSection> {
           ? SizedBox(
               height: 220,
               child: ErrorView(
+                error: loaded.error,
                 title: l10n.homeworkSubmissionsLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(homeworkReviewProvider(h.id)),

@@ -978,6 +978,7 @@ class _SummaryStep extends ConsumerWidget {
     return summary.when(
       loading: () => const LinearProgressIndicator(),
       error: (e, _) => ErrorView(
+        error: e,
         title: apiErrorText(l10n, e),
         retryLabel: l10n.uiErrorRetry,
         onRetry: () => ref.invalidate(setupSummaryProvider),

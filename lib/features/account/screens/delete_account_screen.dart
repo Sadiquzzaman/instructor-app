@@ -31,6 +31,7 @@ class DeleteAccountScreen extends ConsumerWidget {
         child: status.when(
           loading: () => LoadingView(semanticsLabel: l10n.appDeleteTitle),
           error: (e, _) => ErrorView(
+            error: e,
             title: l10n.appDeleteFailed,
             retryLabel: l10n.uiErrorRetry,
             onRetry: () => ref.invalidate(deletionStatusProvider),

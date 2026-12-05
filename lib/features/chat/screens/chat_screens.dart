@@ -134,6 +134,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       child: e is ApiException && e.statusCode == 403
           ? EmptyView(icon: Icons.lock_outline, title: l10n.chatNotAvailable)
           : ErrorView(
+              error: e,
               title: l10n.chatLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: retry,
@@ -592,6 +593,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
                       title: l10n.chatNotAvailable,
                     )
                   : ErrorView(
+                      error: error,
                       title: l10n.chatLoadFailed,
                       retryLabel: l10n.uiErrorRetry,
                       onRetry: _load,

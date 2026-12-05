@@ -198,6 +198,7 @@ class _TeacherReportViewState extends ConsumerState<TeacherReportView> {
               ? SizedBox(
                   height: 240,
                   child: ErrorView(
+                    error: report.error,
                     title: l10n.reportsLoadFailed,
                     retryLabel: l10n.uiErrorRetry,
                     onRetry: () => ref.invalidate(teacherReportProvider),

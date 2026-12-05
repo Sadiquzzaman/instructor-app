@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:instructor_app/core/auth/session.dart';
 import 'package:instructor_app/core/routing/app_routes.dart';
 import 'package:instructor_app/features/notifications/data/notifications_repository.dart';
 import 'package:instructor_app/features/notifications/screens/inbox_screen.dart';
@@ -151,6 +152,35 @@ void main() {
     await tester.tap(find.text('New test n1'));
     await tester.pumpAndSettle();
     expect(find.byType(TodayScreen), findsOneWidget);
+  });
+
+  testWidgets('a feature request answer reloads the plan, then opens More '
+      'features', (tester) async {
+    final api = _api(
+      page1: [_item('n1', link: AppRoutes.features, title: 'Not approved')],
+    );
+    // An owner on a tablet: the menu is on screen and uses the plan.
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final owner = Session.fromPayload({
+      ...sessionPayload(),
+      'role': 'TEACHER',
+      'organization': {
+        'id': 'org-1',
+        'name': 'Demo School',
+        'role': 'OWNER',
+        'status': 'approved',
+        'workspace_type': 'ACADEMIC',
+      },
+    });
+    await pumpInstructorApp(tester, api: api, session: owner);
+    final before = api.to('GET /me/entitlements').length;
+    expect(before, greaterThan(0));
+    await _openInbox(tester);
+    await tester.tap(find.text('Not approved n1'));
+    await tester.pumpAndSettle();
+    expect(api.to('GET /me/entitlements').length, greaterThan(before));
   });
 
   testWidgets('mark all as read', (tester) async {

@@ -162,6 +162,7 @@ class _HomeworkSettingsScreenState
                   ? SizedBox(
                       height: 280,
                       child: ErrorView(
+                        error: loaded.error,
                         title: l10n.homeworkSettingsLoadFailed,
                         retryLabel: l10n.uiErrorRetry,
                         onRetry: () => ref.invalidate(homeworkSettingsProvider),
@@ -431,6 +432,7 @@ class _PlagiarismSettingsScreenState
                   ? SizedBox(
                       height: 280,
                       child: ErrorView(
+                        error: loaded.error,
                         title:
                             loaded.error is ApiException &&
                                 (loaded.error! as ApiException).statusCode ==

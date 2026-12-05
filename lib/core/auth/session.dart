@@ -60,6 +60,13 @@ class Session {
   bool get isOrganization =>
       sessionMode == 'organization' && organizationId != null;
 
+  /// Owners and admins (and a solo teacher in their own workspace) manage
+  /// the plan: they see the "upgrade" wording for a locked feature, everyone
+  /// else "ask your admin" (design §8.3, the web's useBillingAccess).
+  bool get canManagePlan =>
+      contextType == 'personal_teacher' ||
+      (isOrganization && (memberRole == 'OWNER' || memberRole == 'ADMIN'));
+
   /// From an API answer's `payload` (login, refresh, select-context).
   /// Throws [FormatException] when the tokens or the user id are missing.
   factory Session.fromPayload(Map<String, dynamic> p) {

@@ -327,6 +327,7 @@ class _PerformanceSettingsScreenState
                   ? SizedBox(
                       height: 240,
                       child: ErrorView(
+                        error: weights.error,
                         title: l10n.performanceSettingsLoadFailed,
                         retryLabel: l10n.uiErrorRetry,
                         onRetry: () =>
@@ -804,6 +805,7 @@ class _GradingScaleScreenState extends ConsumerState<GradingScaleScreen> {
                   ? SizedBox(
                       height: 240,
                       child: ErrorView(
+                        error: scale.error,
                         title: l10n.gradingScaleLoadFailed,
                         retryLabel: l10n.uiErrorRetry,
                         onRetry: () => ref.invalidate(gradingScaleProvider),

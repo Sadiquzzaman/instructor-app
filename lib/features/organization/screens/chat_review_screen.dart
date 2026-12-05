@@ -221,6 +221,7 @@ class _ChatsTab extends ConsumerWidget {
       error: (e, _) => SizedBox(
         height: 240,
         child: ErrorView(
+          error: e,
           title: _failText(context, e),
           retryLabel: l10n.uiErrorRetry,
           onRetry: () => ref.invalidate(adminChatsProvider),
@@ -660,6 +661,7 @@ class _ReportsTabState extends ConsumerState<_ReportsTab> {
             SizedBox(
               height: 240,
               child: ErrorView(
+                error: e,
                 title: _failText(context, e),
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(chatReportsProvider(_status)),
@@ -760,6 +762,7 @@ class _AccessLogTab extends ConsumerWidget {
       error: (e, _) => SizedBox(
         height: 240,
         child: ErrorView(
+          error: e,
           title: _failText(context, e),
           retryLabel: l10n.uiErrorRetry,
           onRetry: () => ref.invalidate(chatAccessLogProvider),

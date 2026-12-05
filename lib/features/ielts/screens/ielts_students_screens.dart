@@ -126,6 +126,8 @@ class _IeltsStudentsScreenState extends ConsumerState<IeltsStudentsScreen> {
                   SizedBox(
                     height: 260,
                     child: ErrorView(
+                      error: e,
+                      lockedTitle: l10n.ieltsNotAvailable,
                       title: e is ApiException && e.statusCode == 403
                           ? l10n.ieltsNotAvailable
                           : l10n.ieltsLoadFailed,
@@ -376,6 +378,8 @@ class MyIeltsProfileScreen extends ConsumerWidget {
             .when(
               loading: () => LoadingView(semanticsLabel: l10n.ieltsMyTitle),
               error: (e, _) => ErrorView(
+                error: e,
+                lockedTitle: l10n.ieltsNotAvailable,
                 title: e is ApiException && e.statusCode == 403
                     ? l10n.ieltsNotAvailable
                     : l10n.ieltsLoadFailed,

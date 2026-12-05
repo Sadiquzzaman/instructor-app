@@ -415,6 +415,8 @@ class _StaffResourcesScreenState extends ConsumerState<StaffResourcesScreen> {
                 SizedBox(
                   height: 280,
                   child: ErrorView(
+                    error: e,
+                    lockedTitle: l10n.resourcesNotAvailable,
                     title: e is ApiException && e.statusCode == 403
                         ? l10n.resourcesNotAvailable
                         : l10n.resourcesLoadFailed,

@@ -250,6 +250,7 @@ class _SectionPerformanceScreenState
                           title: l10n.featuresLockedTitle,
                         )
                       : ErrorView(
+                          error: e,
                           title: l10n.performanceLoadFailed,
                           retryLabel: l10n.uiErrorRetry,
                           onRetry: () =>
@@ -395,9 +396,10 @@ class _SectionView extends ConsumerWidget {
     String pct(num? v) => v == null ? '—' : '${n(v)}%';
     return data.when(
       loading: () => const LinearProgressIndicator(),
-      error: (_, _) => SizedBox(
+      error: (e, _) => SizedBox(
         height: 260,
         child: ErrorView(
+          error: e,
           title: l10n.performanceLoadFailed,
           retryLabel: l10n.uiErrorRetry,
           onRetry: () => ref.invalidate(sectionScoresProvider(key)),

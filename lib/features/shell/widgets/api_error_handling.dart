@@ -11,12 +11,7 @@ import 'package:instructor_app/core/widgets/app_button.dart';
 /// Owners and admins (and a solo teacher in their own workspace) see the
 /// "upgrade" wording for a locked feature; everyone else "ask your admin"
 /// (design §8.3, the web's useBillingAccess).
-bool canManagePlan(Session? s) {
-  if (s == null) return false;
-  if (s.contextType == 'personal_teacher') return true;
-  return s.isOrganization &&
-      (s.memberRole == 'OWNER' || s.memberRole == 'ADMIN');
-}
+bool canManagePlan(Session? s) => s?.canManagePlan ?? false;
 
 /// Handles the codes every screen can meet (API guide §4, the IELTS and
 /// branch-manager answers): a locked feature or a plan limit opens the

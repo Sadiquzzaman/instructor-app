@@ -142,6 +142,7 @@ class _BehaviourScreenState extends ConsumerState<BehaviourScreen> {
                           title: l10n.featuresLockedTitle,
                         )
                       : ErrorView(
+                          error: e,
                           title: l10n.behaviourLoadFailed,
                           retryLabel: l10n.uiErrorRetry,
                           onRetry: () =>
@@ -344,6 +345,7 @@ class _RatingsState extends ConsumerState<_Ratings> {
           ? SizedBox(
               height: 260,
               child: ErrorView(
+                error: loaded.error,
                 title: l10n.behaviourLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(behaviourGridProvider(_key)),

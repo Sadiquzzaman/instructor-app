@@ -163,6 +163,7 @@ class _ClassAttendanceScreenState extends ConsumerState<ClassAttendanceScreen> {
                             title: l10n.featuresLockedTitle,
                           )
                         : ErrorView(
+                            error: e,
                             title: l10n.classAttendanceLoadFailed,
                             retryLabel: l10n.uiErrorRetry,
                             onRetry: () =>
@@ -450,6 +451,7 @@ class _ClassSessionScreenState extends ConsumerState<ClassSessionScreen> {
                 loading: () =>
                     LoadingView(semanticsLabel: l10n.classAttendanceTitle),
                 error: (e, _) => ErrorView(
+                  error: e,
                   title: l10n.classAttendanceLoadFailed,
                   retryLabel: l10n.uiErrorRetry,
                   onRetry: () => ref.invalidate(classSessionProvider(_key)),

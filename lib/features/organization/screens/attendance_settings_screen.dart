@@ -210,6 +210,7 @@ class _AttendanceSettingsScreenState
                   ? SizedBox(
                       height: 280,
                       child: ErrorView(
+                        error: loaded.error,
                         title: l10n.attendanceSettingsLoadFailed,
                         retryLabel: l10n.uiErrorRetry,
                         onRetry: () =>

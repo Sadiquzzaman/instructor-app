@@ -141,6 +141,7 @@ class _StaffReportCardsScreenState
                           title: l10n.featuresLockedTitle,
                         )
                       : ErrorView(
+                          error: e,
                           title: l10n.reportCardsLoadFailed,
                           retryLabel: l10n.uiErrorRetry,
                           onRetry: () =>
@@ -406,6 +407,7 @@ class _SectionCardsState extends ConsumerState<_SectionCards> {
           ? SizedBox(
               height: 260,
               child: ErrorView(
+                error: loaded.error,
                 title: l10n.reportCardsLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(sectionCardsProvider(_key)),
