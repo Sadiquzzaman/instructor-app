@@ -59,11 +59,7 @@ void main() {
       'website\'s guides; a page not built yet says to use the website', (
     tester,
   ) async {
-    await pumpInstructorApp(
-      tester,
-      api: _api(),
-      session: testSession(),
-    );
+    await pumpInstructorApp(tester, api: _api(), session: testSession());
     expect(find.byType(TodayScreen), findsOneWidget);
     // The workspace in the top bar.
     expect(find.text('Demo School'), findsOneWidget);
