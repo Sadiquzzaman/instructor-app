@@ -53,6 +53,7 @@ class HomeworkDetailScreen extends ConsumerWidget {
                   title: l10n.homeworkNotFound,
                 )
               : ErrorView(
+                  error: e,
                   title: l10n.homeworkLoadFailed,
                   retryLabel: l10n.uiErrorRetry,
                   onRetry: () => ref.invalidate(homeworkProvider(id)),
@@ -277,10 +278,11 @@ class _MyWorkState extends ConsumerState<_MyWork> {
                 child: LoadingView(semanticsLabel: l10n.homeworkMyWorkTitle),
               ),
             ],
-            error: (_, _) => [
+            error: (e, _) => [
               SizedBox(
                 height: 240,
                 child: ErrorView(
+                  error: e,
                   title: l10n.homeworkLoadFailed,
                   retryLabel: l10n.uiErrorRetry,
                   onRetry: () => ref.invalidate(mySubmissionsProvider(_h.id)),

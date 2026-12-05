@@ -652,6 +652,7 @@
   "navIeltsCourses": "Courses",
   "navIeltsMyCourses": "My courses",
   "navBrandHome": "Instructor: go to Today",
+  "navFees": "Fees",
   "featuresLockedTitle": "Not in your plan",
   "featuresLockedLimitTitle": "Plan limit reached",
   "featuresLockedOwnerMessage": "This feature is one upgrade away — unlock it today!",
@@ -721,6 +722,7 @@
   "featuresGroupsResources": "Resources",
   "featuresGroupsIELTS": "IELTS",
   "featuresGroupsIntegrity": "Integrity",
+  "featuresGroupsFees": "Fees",
   "featuresCatalogAllowGradedQuestionsName": "Graded questions",
   "featuresCatalogAllowGradedQuestionsDescription": "Questions with marks, checked automatically or by you.",
   "featuresCatalogAllowUngradedQuestionsName": "Ungraded questions",
@@ -797,6 +799,8 @@
   "featuresCatalogLiveClassesDescription": "Online classes inside the app with video, screen sharing and recordings for the course's students.",
   "featuresCatalogLiveClassLinksName": "Online class links",
   "featuresCatalogLiveClassLinksDescription": "Online classes by a Zoom or Google Meet link in the course timetable.",
+  "featuresCatalogFeesName": "Fee collection",
+  "featuresCatalogFeesDescription": "Monthly fee sheet per class: who paid, who owes, discounts, totals and reminder SMS to guardians",
   "featuresLimitsMaxExamsPerMonth": "Tests per month",
   "featuresLimitsMaxTotalExams": "Tests in total",
   "featuresLimitsMaxStudentsPerExam": "Students per test",
@@ -1368,6 +1372,7 @@
   "myAttendanceBlockedPAPERREGISTER": "Attendance for this class is kept on paper.",
   "myAttendanceBlockedNOPIN": "The check-in location of this class isn't set yet. Ask your admin.",
   "myAttendanceBlockedCANCELLED": "This class is cancelled today.",
+  "myAttendanceBlockedROLLCALL": "Your teacher takes the roll in this class.",
   "myAttendanceFlagEDGEACCURACY": "Saved, but your location was unclear near the edge; your teacher may check it.",
   "myAttendanceFlagIMPOSSIBLEJUMP": "Saved, but it was far from your last check-in; your teacher may check it.",
   "myAttendanceStatusUPCOMING": "Upcoming",
@@ -1429,6 +1434,7 @@
   "myAttendanceErrorsATTENDANCECHECKINNOCLASSTODAY": "This class doesn't meet today.",
   "myAttendanceErrorsATTENDANCECHECKINNOTYOURCLASS": "You can check in only to your own classes.",
   "myAttendanceErrorsATTENDANCECHECKINCANCELLED": "This class is cancelled today.",
+  "myAttendanceErrorsATTENDANCECHECKINROLLCALL": "Your teacher takes the roll in this class; you don't need to check in.",
   "myAttendanceOnLeaveToday": "You're on approved leave today. Your classes count as Leave unless you check in.",
   "myAttendanceLeaveLink": "Leave",
   "classAttendanceTitle": "Class attendance",
@@ -1825,6 +1831,67 @@
   "classAttendanceChangeUndo": "Undo change",
   "classAttendanceChangeEditChange": "Edit change",
   "classAttendanceChangeOpen": "Change time or teacher",
+  "classAttendanceRollCallTitle": "Roll call",
+  "classAttendanceRollCallTaken": "Roll taken",
+  "classAttendanceRollCallNotTaken": "Roll not taken yet",
+  "classAttendanceRollCallClosedTaken": "The roll was taken. It can be changed until the end of the class day; after that, correct a student with a reason.",
+  "classAttendanceRollCallClosedNotTaken": "The roll can be called from the start of the class until the end of that day.",
+  "classAttendanceRollCallHow": "How to take the roll",
+  "classAttendanceRollCallModeAbsentOnly": "Everyone present: tick who is absent",
+  "classAttendanceRollCallModeEach": "Mark each student",
+  "classAttendanceRollCallModeAbsentOnlyHint": "Every student is present unless you tick them as absent.",
+  "classAttendanceRollCallModeEachHint": "Choose Present or Absent for every student.",
+  "classAttendanceRollCallNoStudents": "No students to mark in this class.",
+  "classAttendanceRollCallListLabel": "Students on the roll",
+  "classAttendanceRollCallPresent": "Present",
+  "classAttendanceRollCallAbsent": "Absent",
+  "classAttendanceRollCallOnLeave": "On approved leave (saved as Leave): {names}",
+  "@classAttendanceRollCallOnLeave": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "classAttendanceRollCallSummary": "{present} present, {absent} absent",
+  "@classAttendanceRollCallSummary": {
+    "placeholders": {
+      "present": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "absent": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "classAttendanceRollCallMarked": "{marked} of {total} marked",
+  "@classAttendanceRollCallMarked": {
+    "placeholders": {
+      "marked": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "classAttendanceRollCallSave": "Save roll call",
+  "classAttendanceRollCallSaveChanges": "Save changes",
+  "classAttendanceRollCallSavedToast": "Roll call saved for {section}",
+  "@classAttendanceRollCallSavedToast": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "classAttendanceRollCallErrorsATTENDANCEROLLCALLNOTNOW": "The roll can't be called now: from the start of the class until the end of that day only.",
+  "classAttendanceRollCallErrorsATTENDANCEROLLCALLINCOMPLETE": "The class list changed. Close and open the class again, then mark every student.",
+  "classAttendanceRollCallErrorsATTENDANCEROLLCALLNOTROLLCALL": "This class doesn't take attendance by roll call.",
   "reportsTitle": "Attendance reports",
   "reportsIntro": "The day's summary per [[section]], the monthly register to print, save as PDF or open in Excel, and, for owners and admins, teachers' attendance.",
   "reportsTabsDaily": "Daily summary",
@@ -1973,6 +2040,7 @@
   "registerSection": "[[Section]]",
   "registerModeSELFCHECKIN": "Self check-in",
   "registerModePAPERREGISTER": "Paper register",
+  "registerModeROLLCALL": "Teacher roll call",
   "registerPreviousMonth": "Previous month",
   "registerNextMonth": "Next month",
   "registerLoadFailed": "The register could not be loaded.",
@@ -6817,6 +6885,7 @@
   "classSetupClassTypesONLINE": "Online",
   "classSetupModesSELFCHECKIN": "Self check-in",
   "classSetupModesPAPERREGISTER": "Paper register",
+  "classSetupModesROLLCALL": "Teacher roll call",
   "classSetupGraceDefault": "Default ({minutes} min)",
   "@classSetupGraceDefault": {
     "placeholders": {
@@ -9607,6 +9676,387 @@
   "ieltsCoursesMyTitle": "My courses",
   "ieltsCoursesMyIntro": "Your IELTS courses, their dates and your teachers.",
   "ieltsCoursesMyEmpty": "You are not in any course yet",
+  "feesTitle": "Fees",
+  "feesIntro": "Monthly fees by class: who paid, who still owes, and the totals.",
+  "feesLoadFailed": "The fees did not load.",
+  "feesNoSections": "There are no classes in an open session yet.",
+  "feesSection": "Class",
+  "feesMonth": "Month",
+  "feesPreviousMonth": "Previous month",
+  "feesNextMonth": "Next month",
+  "feesNoPlan": "This class has no monthly fee yet",
+  "feesNoPlanHint": "Set the monthly fee to start the sheet. Every student of the class gets a row each month.",
+  "feesPlanLine": "{amount} a month · {month} · due on {due}",
+  "@feesPlanLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "feesSheetCaption": "Fees of {section}, {month}",
+  "@feesSheetCaption": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "feesNoStudents": "No students in this class.",
+  "feesStudent": "Student",
+  "feesFee": "Fee",
+  "feesPaid": "Paid",
+  "feesOutstanding": "Owed",
+  "feesStatus": "Status",
+  "feesActions": "Actions",
+  "feesOverdue": "Overdue",
+  "feesPayInFull": "Paid in full",
+  "feesPayInFullFor": "Mark {name} paid in full",
+  "@feesPayInFullFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPayments": "Payments",
+  "feesPaymentsFor": "Payments of {name}",
+  "@feesPaymentsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feesDiscountButton": "Discount",
+  "feesDiscountFor": "Discount for {name}",
+  "@feesDiscountFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feesDownload": "Download CSV",
+  "feesStatusesPAID": "Paid",
+  "feesStatusesPARTIAL": "Part paid",
+  "feesStatusesUNPAID": "Unpaid",
+  "feesStatusesWAIVED": "Waived",
+  "feesAdjustmentWAIVER": "Waived",
+  "feesAdjustmentDISCOUNTPERCENT": "{value}% off",
+  "@feesAdjustmentDISCOUNTPERCENT": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "feesAdjustmentDISCOUNTAMOUNT": "{value} off",
+  "@feesAdjustmentDISCOUNTAMOUNT": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "feesMethodsCASH": "Cash",
+  "feesMethodsBKASH": "bKash",
+  "feesMethodsNAGAD": "Nagad",
+  "feesMethodsROCKET": "Rocket",
+  "feesMethodsBANK": "Bank",
+  "feesMethodsOTHER": "Other",
+  "feesTotalsExpected": "Expected",
+  "feesTotalsCollected": "Collected",
+  "feesTotalsOutstanding": "Still owed",
+  "feesTotalsStudents": "Students",
+  "feesTotalsCounts": "{paid} paid · {partial} part · {unpaid} unpaid",
+  "@feesTotalsCounts": {
+    "placeholders": {
+      "paid": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "partial": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "unpaid": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "feesCsvRoll": "Roll",
+  "feesCsvName": "Name",
+  "feesCsvFee": "Fee",
+  "feesCsvDiscount": "Discount",
+  "feesCsvPaid": "Paid",
+  "feesCsvOutstanding": "Owed",
+  "feesCsvStatus": "Status",
+  "feesPlanSet": "Set monthly fee",
+  "feesPlanEdit": "Monthly fee",
+  "feesPlanTitle": "Set the monthly fee",
+  "feesPlanEditTitle": "Change the monthly fee",
+  "feesPlanIntro": "What each student of this class pays every month.",
+  "feesPlanAmount": "Monthly fee (Taka)",
+  "feesPlanAmountHint": "0 for a free class.",
+  "feesPlanDueDay": "Due on day",
+  "feesPlanDueDayHint": "Day of the month the fee is due (1–28). After it, unpaid fees show as overdue.",
+  "feesPlanStartMonth": "First month",
+  "feesPlanStartMonthHint": "No fees are made before this month.",
+  "feesPlanChangeNote": "A new amount applies from this month to students who haven't paid yet; months already paid keep their amount.",
+  "feesPlanSave": "Save",
+  "feesPlanSaved": "Monthly fee saved",
+  "feesPaymentTitle": "Payments of {name}",
+  "@feesPaymentTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentSummary": "Fee {net} · paid {paid} · owed {outstanding}",
+  "@feesPaymentSummary": {
+    "placeholders": {
+      "net": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "outstanding": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentRecord": "Record a payment",
+  "feesPaymentAmount": "Amount (Taka)",
+  "feesPaymentAmountHint": "Up to {outstanding}. A part payment is fine.",
+  "@feesPaymentAmountHint": {
+    "placeholders": {
+      "outstanding": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentMethod": "Paid by",
+  "feesPaymentPaidOn": "Paid on",
+  "feesPaymentReference": "Reference (optional)",
+  "feesPaymentReferenceHint": "Receipt number or bKash/Nagad transaction ID.",
+  "feesPaymentSave": "Save payment",
+  "feesPaymentSaved": "Payment saved",
+  "feesPaymentSavedFor": "{name} marked paid in full",
+  "@feesPaymentSavedFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentWaived": "This month is waived for the student.",
+  "feesPaymentNothingOwed": "Nothing is owed for this month.",
+  "feesPaymentHistory": "Payments this month",
+  "feesPaymentNone": "No payments yet.",
+  "feesPaymentLine": "{amount} by {method} on {date}",
+  "@feesPaymentLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentVoided": "Voided",
+  "feesPaymentVoidedBecause": "Voided: {reason}",
+  "@feesPaymentVoidedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentVoid": "Void",
+  "feesPaymentVoidReason": "Why void it?",
+  "feesPaymentVoidHint": "The payment is kept, marked voided, and the amount is owed again.",
+  "feesPaymentKeep": "Keep it",
+  "feesPaymentConfirmVoid": "Void payment",
+  "feesPaymentVoidedToast": "Payment voided",
+  "feesDiscountTitle": "Discount for {name}",
+  "@feesDiscountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feesDiscountIntro": "A discount or waiver for this student in this class, every month.",
+  "feesDiscountKind": "Discount",
+  "feesDiscountKindsNONE": "No discount",
+  "feesDiscountKindsDISCOUNTAMOUNT": "Fixed amount off",
+  "feesDiscountKindsDISCOUNTPERCENT": "Percent off",
+  "feesDiscountKindsWAIVER": "Waive the fee (pays nothing)",
+  "feesDiscountAmount": "Amount off (Taka)",
+  "feesDiscountPercent": "Percent (1–100)",
+  "feesDiscountReason": "Reason (optional)",
+  "feesDiscountReasonHint": "For example: sibling, scholarship.",
+  "feesDiscountNote": "It applies from this month to months not paid yet.",
+  "feesDiscountSave": "Save",
+  "feesDiscountSaved": "Discount saved",
+  "feesDiscountRemoved": "Discount removed",
+  "feesRemindersButton": "Send reminders",
+  "feesRemindersTitle": "Send fee reminders?",
+  "feesRemindersDetail": "{students, plural, one{The guardians of {students} student who still owes get an SMS} other{The guardians of {students} students who still owe get an SMS}}, on your SMS credits. Pressing it again today sends nothing more.",
+  "@feesRemindersDetail": {
+    "placeholders": {
+      "students": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "feesRemindersConfirm": "Send SMS",
+  "feesRemindersSent": "{students} students reminded · {sms} SMS",
+  "@feesRemindersSent": {
+    "placeholders": {
+      "students": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "sms": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "feesErrorsFEESSTAFFONLY": "Only owners, admins and staff manage fees.",
+  "feesErrorsFEESNOPLAN": "Set the monthly fee first.",
+  "feesErrorsFEESMONTHOUTOFRANGE": "There are no fees for that month: it is before the first month or after this month.",
+  "feesErrorsFEESOVERPAYMENT": "That is more than the student owes.",
+  "feesErrorsFEESWAIVED": "This month is waived for the student.",
+  "feesErrorsFEESPAYMENTVOIDED": "That payment is already voided.",
+  "feesErrorsFEESSTUDENTNOTINSECTION": "That student is not in this class.",
+  "helpTitle": "Help",
+  "helpIntro": "Short guides for what you can do here. Each step opens the page it talks about.",
+  "helpNoSteps": "Your menu doesn't have these pages yet. Ask whoever runs your workspace to switch them on.",
+  "helpGuideStudentTitle": "Getting started as a student",
+  "helpGuideStudentIntro": "Your school day in Instructor, step by step.",
+  "helpGuideTeacherTitle": "Getting started as a teacher",
+  "helpGuideTeacherIntro": "Your classes, attendance, tests and homework.",
+  "helpGuideSchoolTitle": "Running your school",
+  "helpGuideSchoolIntro": "Set up your organisation, then keep it running.",
+  "helpGuideBranchManagerTitle": "Running your branch",
+  "helpGuideBranchManagerIntro": "What a branch manager can open today.",
+  "helpGuideSoloTitle": "Teaching on your own",
+  "helpGuideSoloIntro": "Your own classes, tests and students.",
+  "helpGuideIeltsStaffTitle": "Running IELTS courses",
+  "helpGuideIeltsStaffIntro": "Courses, students, tests and marking.",
+  "helpGuideIeltsStudentTitle": "Getting started with IELTS",
+  "helpGuideIeltsStudentIntro": "Your course, your tests and your progress.",
+  "helpGuidePlatformTitle": "Running the platform",
+  "helpGuidePlatformIntro": "The pages platform admins use most.",
+  "helpStepsTodayTitle": "Start on Today",
+  "helpStepsTodayBody": "Your classes, tests and work for today, in one place.",
+  "helpStepsCheckInTitle": "Check in to class",
+  "helpStepsCheckInBody": "Mark yourself present when class starts, and see your attendance.",
+  "helpStepsTakeTestTitle": "Take a test",
+  "helpStepsTakeTestBody": "Open a test when it starts and hand it in before time runs out.",
+  "helpStepsHandInHomeworkTitle": "Hand in homework",
+  "helpStepsHandInHomeworkBody": "Write your answer, or add photos and files, then hand it in.",
+  "helpStepsResultsTitle": "See your results",
+  "helpStepsResultsBody": "Your marks, grades and how you are doing in each subject.",
+  "helpStepsAskLeaveTitle": "Ask for leave",
+  "helpStepsAskLeaveBody": "Tell your school when you will miss classes, and why.",
+  "helpStepsTimetableTitle": "Check your timetable",
+  "helpStepsTimetableBody": "Which class is when, every day of the week.",
+  "helpStepsChatTitle": "Message your class",
+  "helpStepsChatBody": "Chat with your class and your teachers.",
+  "helpStepsTakeAttendanceTitle": "Take attendance",
+  "helpStepsTakeAttendanceBody": "Mark who is present, late or absent in your class.",
+  "helpStepsCreateTestTitle": "Create a test",
+  "helpStepsCreateTestBody": "Write the questions, publish the test for a class and follow it live.",
+  "helpStepsSetHomeworkTitle": "Set and mark homework",
+  "helpStepsSetHomeworkBody": "Give homework with a due date, then mark what students hand in.",
+  "helpStepsEnterMarksTitle": "Enter marks",
+  "helpStepsEnterMarksBody": "Record marks from paper exams and class work.",
+  "helpStepsReportCardsTitle": "Make report cards",
+  "helpStepsReportCardsBody": "Report cards from the marks, ready to share with guardians.",
+  "helpStepsApproveLeaveTitle": "Answer leave requests",
+  "helpStepsApproveLeaveBody": "Approve or refuse leave for the students you look after.",
+  "helpStepsResourcesTitle": "Share resources",
+  "helpStepsResourcesBody": "Notes, files and links for your classes.",
+  "helpStepsOverviewTitle": "See the overview",
+  "helpStepsOverviewBody": "How your school is doing today, and what needs attention.",
+  "helpStepsInviteStaffTitle": "Invite teachers and staff",
+  "helpStepsInviteStaffBody": "Add your teachers and staff, and give each one a role.",
+  "helpStepsAddStudentsTitle": "Add students",
+  "helpStepsAddStudentsBody": "Add students one by one or from a list, and see who is waiting to join.",
+  "helpStepsSetUpClassesTitle": "Set up classes",
+  "helpStepsSetUpClassesBody": "Your classes and sections, and the students in each.",
+  "helpStepsWhoTeachesWhatTitle": "Choose who teaches what",
+  "helpStepsWhoTeachesWhatBody": "Give each teacher their subjects and classes.",
+  "helpStepsSessionsTitle": "Set the school year",
+  "helpStepsSessionsBody": "Sessions and terms, so results and attendance add up correctly.",
+  "helpStepsAttendanceSettingsTitle": "Set up attendance",
+  "helpStepsAttendanceSettingsBody": "School days, times, check-in rules and messages to guardians.",
+  "helpStepsPlanTitle": "Check your plan",
+  "helpStepsPlanBody": "Your plan, what it includes and what you have used.",
+  "helpStepsBranchCoursesTitle": "See your branch's courses",
+  "helpStepsBranchCoursesBody": "The courses running at your branch, with their students and teachers.",
+  "helpStepsCreateClassTitle": "Create a class",
+  "helpStepsCreateClassBody": "Make a class and invite your students with a link or code.",
+  "helpStepsMarkAnswersTitle": "Mark written answers",
+  "helpStepsMarkAnswersBody": "Mark the answers a test can't mark by itself, then publish the results.",
+  "helpStepsIeltsOverviewTitle": "See the overview",
+  "helpStepsIeltsOverviewBody": "Your courses, tests waiting for marks and students' progress.",
+  "helpStepsIeltsCoursesTitle": "Run your courses",
+  "helpStepsIeltsCoursesBody": "Create a course with its dates, batch, teachers and timetable, and add students.",
+  "helpStepsIeltsStudentsTitle": "Follow your students",
+  "helpStepsIeltsStudentsBody": "Each student's target bands, test date and progress.",
+  "helpStepsIeltsTestsTitle": "Build and open tests",
+  "helpStepsIeltsTestsBody": "Make practice sets and mocks, then open them for a batch.",
+  "helpStepsIeltsMarkingTitle": "Mark Writing and Speaking",
+  "helpStepsIeltsMarkingBody": "Give bands for the answers waiting for a teacher.",
+  "helpStepsIeltsBandTablesTitle": "Check the band tables",
+  "helpStepsIeltsBandTablesBody": "How Listening and Reading scores turn into bands.",
+  "helpStepsIeltsMyCoursesTitle": "See your courses",
+  "helpStepsIeltsMyCoursesBody": "Your course, its timetable and your teachers.",
+  "helpStepsIeltsMyTestsTitle": "Take your tests",
+  "helpStepsIeltsMyTestsBody": "Practice sets and mocks your teachers opened for you. Take mocks on a tablet or computer.",
+  "helpStepsIeltsProgressTitle": "Follow your progress",
+  "helpStepsIeltsProgressBody": "Your bands over time, for each module.",
+  "helpStepsIeltsProfileTitle": "Set your target",
+  "helpStepsIeltsProfileBody": "Your target bands and your test date.",
+  "helpStepsApproveOrganizationsTitle": "Approve organisations",
+  "helpStepsApproveOrganizationsBody": "New schools and centres waiting for approval.",
+  "helpStepsTeacherRequestsTitle": "Answer teacher requests",
+  "helpStepsTeacherRequestsBody": "People who asked to teach on their own.",
+  "helpStepsPlansTitle": "Manage plans",
+  "helpStepsPlansBody": "Prices, features and limits of each plan.",
+  "helpStepsUsersTitle": "Find a user",
+  "helpStepsUsersBody": "Look up any account on the platform.",
+  "helpStepsFeesTitle": "Collect monthly fees",
+  "helpStepsFeesBody": "Set each class's monthly fee, record payments and see who still owes.",
+  "helpAccountTitle": "Your account",
+  "helpAccountBody": "Change your password and notifications, and sign out devices you no longer use, on the <link>Account</link> page. The language switch is at the top of every page.",
+  "helpStuckTitle": "Can't find something?",
+  "helpStuckSchool": "Ask your teacher or your school's office.",
+  "helpStuckAdmin": "Ask your organisation's owner or admin. They decide which pages and features you get.",
+  "helpStuckFeatures": "Need a feature your plan doesn't have? Ask for it on <link>More features</link>.",
+  "helpStuckNone": "Support contact details are coming soon.",
   "appNoConnection": "No internet connection. Check it and try again.",
   "appUpdateRequiredTitle": "Please update Instructor",
   "appUpdateRequiredBody": "This version of the app is no longer supported. Install the new version to continue.",
@@ -9635,7 +10085,7 @@
   "appAttachTakePhoto": "Take a photo",
   "appAttachChoosePhotos": "Choose photos from the gallery",
   "appAttachChooseFile": "Choose a file",
-  "appAttachUploading": "Uploading… {percent}%",
+  "appAttachUploading": "Uploadingâ¦ {percent}%",
   "@appAttachUploading": {
     "placeholders": {
       "percent": {
@@ -9755,5 +10205,61 @@
   "appTestEditOnWebsiteTitle": "Edit this test on the website",
   "appTestEditOnWebsiteBody": "This test has formatting, maths, media or question types the app can't edit yet. To keep it exactly as it is, edit it on the website.",
   "appTestEditOnWebsite": "Edit on the website",
-  "appIeltsPartFormatted": "This text has formatting the app can't edit yet, so it is shown as it is. Edit it on the website."
+  "appIeltsPartFormatted": "This text has formatting the app can't edit yet, so it is shown as it is. Edit it on the website.",
+  "appHelpBody": "Guides for what you can do in Instructor, for your role, in Bangla and English. They open on the website; sign in there if it asks.",
+  "appHelpOpen": "Open Help",
+  "appDeleteTitle": "Delete account",
+  "appDeleteCardBody": "Remove your account from Instructor. Your school keeps your marks and attendance.",
+  "appDeleteIntro": "This can't be undone. Please read what happens first.",
+  "appDeleteWhatTitle": "What happens",
+  "appDeleteWhatName": "Your name becomes \"Deleted user\", and your email and phone number are removed.",
+  "appDeleteWhatLeave": "You leave your classes and organisations. If you teach on your own, your own workspace closes.",
+  "appDeleteWhatKept": "Marks, attendance, hand-ins and messages stay with your school under \"Deleted user\".",
+  "appDeleteWhatSignOut": "Every device is signed out. You can sign up again later with the same phone or email, as a new, empty account.",
+  "appDeleteOwnerTitle": "Hand over your organisation first",
+  "appDeleteOwnerBody": "You own {organizations}. An owner can't delete their account in the app yet. Please contact Instructor support to hand the organisation over first.",
+  "@appDeleteOwnerBody": {
+    "placeholders": {
+      "organizations": {
+        "type": "String"
+      }
+    }
+  },
+  "appDeleteConfirmWith": "Confirm it's you",
+  "appDeleteUsePassword": "With my password",
+  "appDeleteUseCode": "With a code sent to my phone",
+  "appDeletePassword": "Password",
+  "appDeletePasswordHint": "Your current password",
+  "appDeleteSendCode": "Send the code",
+  "appDeleteCodeSent": "We sent a code to {phone}. It works for 5 minutes.",
+  "@appDeleteCodeSent": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "appDeleteCode": "Code",
+  "appDeleteCodeHint": "The code from the SMS",
+  "appDeleteResend": "Send a new code",
+  "appDeleteReason": "Why are you leaving? (optional)",
+  "appDeleteReasonHint": "It helps us improve Instructor.",
+  "appDeleteUnderstand": "I understand that this can't be undone.",
+  "appDeleteSubmit": "Delete my account",
+  "appDeleteDialogTitle": "Delete your account?",
+  "appDeleteDialogBody": "You'll be signed out on every device. This can't be undone.",
+  "appDeleteNeedPassword": "Enter your password.",
+  "appDeleteNeedCode": "Enter the code from the SMS.",
+  "appDeleteWrongPassword": "That password is not right.",
+  "appDeleteLocked": "Too many wrong tries. Please wait up to 15 minutes, then try again.",
+  "appDeleteFailed": "Could not delete the account. Please try again.",
+  "appDeleteDone": "Your account has been deleted.",
+  "appFeesTaka": "৳{amount}",
+  "@appFeesTaka": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

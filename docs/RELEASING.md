@@ -62,7 +62,7 @@ The test key in `.local-secrets\android-test-signing` is only for the GitHub tes
 3. Download the artifact `instructor-<server>-<code>` from the run. It holds `app-release.aab`.
 4. In Play Console, upload it to the **internal testing** track first.
 
-The version name comes from `pubspec.yaml` (`version: 0.1.0+…`). The version code is 10000 plus the run number, so every store build is higher than the last one. Raise the version name in `pubspec.yaml` for each public release.
+The version name comes from `pubspec.yaml` (`version: 0.2.0+…`). The version code is 10000 plus the run number, so every store build is higher than the last one. Raise the version name in `pubspec.yaml` for each public release.
 
 ## 4. iOS
 
@@ -71,8 +71,10 @@ There is no signing on CI yet. It needs the owner's Apple Developer account ($99
 Until then, Jubaer builds from his Mac:
 
 ```
-flutter build ipa --release --dart-define=APP_ENV=beta
+flutter build ipa --release --dart-define=APP_ENV=beta --build-number=<N>
 ```
+
+Raise `<N>` for every upload. The full iOS steps are in [store/ios-appstore.md](store/ios-appstore.md).
 
 He opens `build/ios/archive/Runner.xcarchive` in Xcode, then uses **Distribute App → App Store Connect → TestFlight**. Use `APP_ENV=production` once production is live.
 
@@ -85,3 +87,6 @@ He opens `build/ios/archive/Runner.xcarchive` in Xcode, then uses **Distribute A
 | Privacy policy (draft, for the owner to approve) | [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md) |
 | 512 px Play icon | `store/play-icon-512.png` |
 | Screenshots | `store/screenshots/` |
+| Play Console steps (account, testing, forms) | [store/play-console.md](store/play-console.md) |
+| iOS steps for Jubaer (signing, TestFlight, review) | [store/ios-appstore.md](store/ios-appstore.md) |
+| Release notes, Bangla and English | [store/release-notes.md](store/release-notes.md) |

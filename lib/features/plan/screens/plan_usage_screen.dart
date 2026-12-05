@@ -157,6 +157,7 @@ class PlanUsageScreen extends ConsumerWidget {
                 child: plan.when(
                   loading: () => const LinearProgressIndicator(),
                   error: (e, _) => ErrorView(
+                    error: e,
                     title: l10n.billingLoadFailed,
                     retryLabel: l10n.uiErrorRetry,
                     onRetry: () => ref.invalidate(planUsageProvider),

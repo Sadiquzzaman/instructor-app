@@ -51,6 +51,8 @@ class IeltsOverviewScreen extends ConsumerWidget {
 Widget _failed(BuildContext context, Object e, VoidCallback retry) {
   final l10n = context.l10n;
   return ErrorView(
+    error: e,
+    lockedTitle: l10n.ieltsTestsNotAvailable,
     title: e is ApiException && e.statusCode == 403
         ? l10n.ieltsTestsNotAvailable
         : l10n.ieltsOverviewLoadFailed,

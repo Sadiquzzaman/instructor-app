@@ -12,13 +12,16 @@ abstract final class AppRoutes {
   static const joinTest = '/join/test';
   static const notifications = '/notifications';
   static const account = '/account';
+  static const accountDelete = '/account/delete';
   static const features = '/features';
+  static const help = '/help';
   static const today = '/today';
   static const dashboard = '/dashboard';
   static const myAttendance = '/my-attendance';
   static const attendance = '/attendance';
   static const attendanceReports = '/attendance-reports';
   static const attendanceRegister = '/attendance-register';
+  static const fees = '/fees';
   static const leave = '/leave';
   static const routine = '/routine';
   static const homework = '/homework';
@@ -83,6 +86,7 @@ abstract final class AppRoutes {
     attendance,
     attendanceReports,
     attendanceRegister,
+    fees,
     leave,
     routine,
     homework,
@@ -120,6 +124,7 @@ abstract final class AppRoutes {
     notifications,
     account,
     features,
+    help,
   };
 
   /// Built pages with an id at the end, as the web names them.

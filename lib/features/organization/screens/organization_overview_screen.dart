@@ -177,6 +177,7 @@ class OrganizationOverviewScreen extends ConsumerWidget {
                 SizedBox(
                   height: 280,
                   child: ErrorView(
+                    error: detail.error,
                     title: l10n.organizationOverviewLoadFailed,
                     retryLabel: l10n.uiErrorRetry,
                     onRetry: () => ref.invalidate(organizationDetailProvider),

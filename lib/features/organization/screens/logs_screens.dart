@@ -304,6 +304,7 @@ class _ActivityLogScreenState extends ConsumerState<ActivityLogScreen> {
                 SizedBox(
                   height: 240,
                   child: ErrorView(
+                    error: e,
                     title: e is ApiException
                         ? apiErrorText(l10n, e)
                         : l10n.auditLoadFailed,
@@ -616,6 +617,7 @@ class _MessageLogScreenState extends ConsumerState<MessageLogScreen> {
                 SizedBox(
                   height: 240,
                   child: ErrorView(
+                    error: e,
                     title: e is ApiException
                         ? apiErrorText(l10n, e)
                         : l10n.uiErrorTitle,

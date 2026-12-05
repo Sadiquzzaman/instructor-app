@@ -94,6 +94,8 @@ class _MyAttendanceScreenState extends ConsumerState<MyAttendanceScreen> {
         l10n.myAttendanceErrorsATTENDANCECHECKINCLOSEDDAY,
       'ATTENDANCE_CHECKIN_PAPER_REGISTER' =>
         l10n.myAttendanceErrorsATTENDANCECHECKINPAPERREGISTER,
+      'ATTENDANCE_CHECKIN_ROLL_CALL' =>
+        l10n.myAttendanceErrorsATTENDANCECHECKINROLLCALL,
       'ATTENDANCE_CHECKIN_NO_CLASS_TODAY' =>
         l10n.myAttendanceErrorsATTENDANCECHECKINNOCLASSTODAY,
       'ATTENDANCE_CHECKIN_NOT_YOUR_CLASS' =>
@@ -267,6 +269,7 @@ class _MyAttendanceScreenState extends ConsumerState<MyAttendanceScreen> {
             SizedBox(
               height: 260,
               child: ErrorView(
+                error: today.error,
                 title: l10n.myAttendanceLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(myTodayProvider),
@@ -317,6 +320,7 @@ class _MyAttendanceScreenState extends ConsumerState<MyAttendanceScreen> {
     final busy = _busySlot == item.slotId;
     final blocked = switch (item.blocked) {
       'PAPER_REGISTER' => l10n.myAttendanceBlockedPAPERREGISTER,
+      'ROLL_CALL' => l10n.myAttendanceBlockedROLLCALL,
       'NO_PIN' => l10n.myAttendanceBlockedNOPIN,
       'CANCELLED' => l10n.myAttendanceBlockedCANCELLED,
       _ => null,
@@ -457,6 +461,7 @@ class _MyAttendanceScreenState extends ConsumerState<MyAttendanceScreen> {
             SizedBox(
               height: 260,
               child: ErrorView(
+                error: calendar.error,
                 title: l10n.myAttendanceLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(myCalendarProvider(_month)),

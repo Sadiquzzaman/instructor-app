@@ -50,6 +50,7 @@ Widget _failure(
     return EmptyView(icon: Icons.lock_outline, title: l10n.featuresLockedTitle);
   }
   return ErrorView(
+    error: e,
     title: l10n.reportsLoadFailed,
     message: _reportError(ref, context, e),
     retryLabel: l10n.uiErrorRetry,
@@ -325,9 +326,7 @@ class _DailySectionCard extends ConsumerWidget {
               '${c.cancelled ? ' (${l10n.reportsCancelled})' : ''}',
         )
         .join(', ');
-    final mode = s.mode == 'PAPER_REGISTER'
-        ? l10n.registerModePAPERREGISTER
-        : l10n.registerModeSELFCHECKIN;
+    final mode = registerModeName(l10n, s.mode);
     String group(String g) => switch (g) {
       'ABSENT' => ref.levels(context, l10n.reportsGroupABSENT),
       'MISSED_SOME' => l10n.reportsGroupMISSEDSOME,

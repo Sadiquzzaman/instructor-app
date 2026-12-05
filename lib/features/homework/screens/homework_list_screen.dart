@@ -36,7 +36,8 @@ class HomeworkListScreen extends ConsumerWidget {
         constraints: const BoxConstraints(maxWidth: 720),
         child: items.when(
           loading: () => LoadingView(semanticsLabel: l10n.homeworkTitle),
-          error: (_, _) => ErrorView(
+          error: (e, _) => ErrorView(
+            error: e,
             title: l10n.homeworkLoadFailed,
             retryLabel: l10n.uiErrorRetry,
             onRetry: () => ref.invalidate(myHomeworkProvider),

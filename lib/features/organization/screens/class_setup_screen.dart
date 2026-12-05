@@ -291,6 +291,7 @@ class _ClassSetupScreenState extends ConsumerState<ClassSetupScreen> {
                 SizedBox(
                   height: 280,
                   child: ErrorView(
+                    error: e,
                     title: l10n.classSetupLoadFailed,
                     retryLabel: l10n.uiErrorRetry,
                     onRetry: () => ref.invalidate(classSetupProvider(_session)),
@@ -471,6 +472,7 @@ class _ClassSetupScreenState extends ConsumerState<ClassSetupScreen> {
                               'SELF_CHECKIN': l10n.classSetupModesSELFCHECKIN,
                               'PAPER_REGISTER':
                                   l10n.classSetupModesPAPERREGISTER,
+                              'ROLL_CALL': l10n.classSetupModesROLLCALL,
                             },
                             onChanged: (v) => _update(s, {'mode': v}),
                           ),

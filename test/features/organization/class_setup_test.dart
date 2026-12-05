@@ -162,6 +162,21 @@ void main() {
     expect(find.text(_en.classSetupNoSchedule), findsOneWidget);
   });
 
+  testWidgets('roll call is a third way to take attendance (#369)', (
+    tester,
+  ) async {
+    final api = _api();
+    await _open(tester, api);
+    await _show(tester, find.byKey(const Key('mode-sa')));
+    await tester.tap(find.byKey(const Key('mode-sa')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(_en.classSetupModesROLLCALL).last);
+    await tester.pumpAndSettle();
+    expect(api.to('PATCH /attendance/setup/sections/sa').single.body, {
+      'mode': 'ROLL_CALL',
+    });
+  });
+
   testWidgets('a choice saves at once', (tester) async {
     final api = _api();
     await _open(tester, api);

@@ -384,6 +384,7 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
                   ? SizedBox(
                       height: 280,
                       child: ErrorView(
+                        error: data.error,
                         title: data.error is ApiException
                             ? apiErrorText(l10n, data.error!)
                             : l10n.uiErrorTitle,

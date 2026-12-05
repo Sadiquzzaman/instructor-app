@@ -62,6 +62,91 @@ void studentFlows() {
     expect(find.text(_en.myAttendanceCheckedIn), findsOneWidget);
   });
 
+  testWidgets('delete my account: sign in, Account, a code, signed out', (
+    tester,
+  ) async {
+    var deleted = false;
+    final api = _school()
+      ..on(
+        'POST /auth/login',
+        (_) => deleted
+            ? apiError(401, message: 'Invalid credentials')
+            : ok(sessionPayload()),
+      )
+      ..on('GET /teacher-requests/me', (_) => ok(null))
+      ..on('GET /me/notification-prefs', (_) => ok(<Object>[]))
+      ..on('GET /auth/sessions', (_) => ok(<Object>[]))
+      ..on(
+        'GET /auth/profile',
+        (_) => ok({
+          'full_name': 'Test Student',
+          'role': 'STUDENT',
+          'is_verified': true,
+          'created_at': '2026-01-05T10:00:00.000Z',
+        }),
+      )
+      ..on('GET /me/account-deletion', (_) => ok({'canDelete': true}))
+      ..on(
+        'POST /me/account-deletion/otp',
+        (_) => ok({'maskedPhone': '01•••••••01'}),
+      )
+      ..on('POST /me/account-deletion', (_) {
+        deleted = true;
+        return ok({'deleted': true});
+      });
+    final c = await pumpInstructorApp(
+      tester,
+      api: api,
+      prefs: {'language': 'en'},
+    );
+    Future<void> signIn() async {
+      await tester.enterText(_field('login-identifier'), '01100000001');
+      await tester.enterText(_field('login-password'), 'a-test-value');
+      await tester.tap(find.text('Sign in'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> tap(Finder f) async {
+      await tester.ensureVisible(f);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    await signIn();
+    expect(find.byType(TodayScreen), findsOneWidget);
+    c.read(routerProvider).go(AppRoutes.account);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('account-delete')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tap(find.byKey(const Key('account-delete')));
+    // By a code sent to the phone.
+    await tap(find.byKey(const Key('delete-by-code')));
+    await tap(find.byKey(const Key('delete-send-code')));
+    expect(api.to('POST /me/account-deletion/otp'), hasLength(1));
+    final code = find.descendant(
+      of: find.byKey(const Key('delete-code')),
+      matching: find.byType(TextField),
+    );
+    await tester.ensureVisible(code);
+    await tester.enterText(code, '123456');
+    await tap(find.byKey(const Key('delete-understand')));
+    await tap(find.byKey(const Key('delete-submit')));
+    await tap(find.byKey(const Key('delete-confirm')));
+    expect(
+      (api.to('POST /me/account-deletion').single.body! as Map)['otp'],
+      '123456',
+    );
+    expect(find.byType(LoginScreen), findsOneWidget);
+    expect(find.text(_en.appDeleteDone), findsOneWidget);
+    // The account is gone: signing in again is refused.
+    await signIn();
+    expect(find.byType(LoginScreen), findsOneWidget);
+  });
+
   testWidgets('hand in homework: a typed answer and a photo', (tester) async {
     var handedIn = false;
     final api = _school()

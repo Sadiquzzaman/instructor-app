@@ -97,10 +97,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                     child: LoadingView(semanticsLabel: l10n.todayTitle),
                   ),
                 ],
-                error: (_, _) => [
+                error: (e, _) => [
                   SizedBox(
                     height: 320,
                     child: ErrorView(
+                      error: e,
                       title: l10n.todayLoadFailed,
                       retryLabel: l10n.uiErrorRetry,
                       onRetry: () =>

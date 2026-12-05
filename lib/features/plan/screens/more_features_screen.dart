@@ -73,6 +73,7 @@ class _MoreFeaturesScreenState extends ConsumerState<MoreFeaturesScreen> {
     if (catalog.hasError ||
         (entitlements.hasValue && entitlements.value == null)) {
       return ErrorView(
+        error: catalog.error,
         title: l10n.featuresPageLoadFailed,
         retryLabel: l10n.uiErrorRetry,
         onRetry: retry,

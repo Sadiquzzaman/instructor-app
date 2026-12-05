@@ -112,6 +112,7 @@ class _PaperRegisterScreenState extends ConsumerState<PaperRegisterScreen> {
                           title: l10n.featuresLockedTitle,
                         )
                       : ErrorView(
+                          error: e,
                           title: l10n.registerLoadFailed,
                           retryLabel: l10n.uiErrorRetry,
                           onRetry: () => ref.invalidate(reportSectionsProvider),
@@ -149,7 +150,7 @@ class _PaperRegisterScreenState extends ConsumerState<PaperRegisterScreen> {
                         DropdownMenuItem(
                           value: s.id,
                           child: Text(
-                            '${s.name} · ${s.mode == 'PAPER_REGISTER' ? l10n.registerModePAPERREGISTER : l10n.registerModeSELFCHECKIN}',
+                            '${s.name} · ${registerModeName(l10n, s.mode)}',
                           ),
                         ),
                     ],
@@ -348,6 +349,7 @@ class _RegisterMonthState extends ConsumerState<_RegisterMonth> {
       error: (e, _) => SizedBox(
         height: 300,
         child: ErrorView(
+          error: e,
           title: l10n.registerLoadFailed,
           message: switch (_registerError(l10n, e)) {
             final m? => ref.levels(context, m),

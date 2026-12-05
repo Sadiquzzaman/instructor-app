@@ -192,6 +192,7 @@ Finder _scrollable() => find.byType(Scrollable).first;
 
 void main() {
   group('one day changes', changeTests);
+  group('roll call', rollCallTests);
   testWidgets('the day: each class with its counts and state', (tester) async {
     final api = _api();
     await _openList(tester, api);
@@ -592,4 +593,160 @@ void changeTests() {
       findsOneWidget,
     );
   });
+}
+
+void rollCallTests() {
+  Map<String, Object?> rollSession({bool can = true, bool taken = false}) => {
+    ..._session(canCorrect: false),
+    'mode': 'ROLL_CALL',
+    'state': taken ? 'CLOSED' : 'OPEN',
+    'can_take_roll_call': can,
+    'roll_call_taken': taken,
+  };
+
+  Map<String, Object?> rollDetail({
+    bool can = true,
+    bool taken = false,
+    List<Object>? students,
+  }) => {
+    ...rollSession(can: can, taken: taken),
+    'students':
+        students ??
+        [
+          _row('s1', 'Karim Hasan', 'OPEN', roll: '1', canCorrect: false),
+          _row('s2', 'Nadia Islam', 'OPEN', roll: '2', canCorrect: false),
+          _row('s3', 'Sami Rahman', 'LEAVE', roll: '3', canCorrect: false),
+        ],
+    'teachers': <Object>[],
+  };
+
+  const rollPath = 'POST /attendance/sessions/$_slot/$_date/roll-call';
+
+  FakeApi rollApi({
+    bool can = true,
+    bool taken = false,
+    List<Object>? students,
+    FakeHandler? save,
+  }) => _api(
+    sessions: [rollSession(can: can, taken: taken)],
+    detail: (_) => ok(rollDetail(can: can, taken: taken, students: students)),
+  )..on(rollPath, save ?? (_) => ok(rollDetail(can: true, taken: true)));
+
+  Future<void> showSave(WidgetTester tester) async {
+    await tester.ensureVisible(find.byKey(const Key('roll-call-save')));
+    await tester.pumpAndSettle();
+  }
+
+  List<Object?> sent(FakeApi api) =>
+      (api.to(rollPath).single.body! as Map)['marks'] as List<Object?>;
+
+  testWidgets('everyone present (the default): tick who is absent; '
+      'leave is left out', (tester) async {
+    final api = rollApi();
+    await _openClass(tester, api);
+    expect(find.byKey(const Key('roll-call')), findsOneWidget);
+    expect(find.text(_en.classAttendanceRollCallNotTaken), findsWidgets);
+    expect(find.byKey(const Key('roll-absent-s3')), findsNothing);
+    expect(
+      find.text(_en.classAttendanceRollCallOnLeave('Sami Rahman')),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const Key('roll-absent-s2')));
+    await tester.pump();
+    expect(find.text(_en.classAttendanceRollCallSummary(1, 1)), findsOneWidget);
+    await showSave(tester);
+    await tester.tap(find.byKey(const Key('roll-call-save')));
+    await tester.pumpAndSettle();
+    expect(sent(api), [
+      {'student_id': 's1', 'status': 'PRESENT'},
+      {'student_id': 's2', 'status': 'ABSENT'},
+    ]);
+    // Saved: the panel says taken, the button offers changes.
+    expect(find.text(_en.classAttendanceRollCallTaken), findsWidgets);
+    expect(find.text(_en.classAttendanceRollCallSaveChanges), findsOneWidget);
+  });
+
+  testWidgets('mark each: Save waits until everyone is marked', (tester) async {
+    final api = rollApi();
+    await _openClass(tester, api);
+    await tester.tap(find.byKey(const Key('roll-call-mode-each')));
+    await tester.pump();
+    expect(find.text(_en.classAttendanceRollCallMarked(0, 2)), findsOneWidget);
+    Finder mark(String id, String label) => find.descendant(
+      of: find.byKey(Key('roll-each-$id')),
+      matching: find.text(label),
+    );
+    await tester.tap(mark('s1', _en.classAttendanceRollCallAbsent));
+    await tester.pump();
+    await showSave(tester);
+    final save = find.descendant(
+      of: find.byKey(const Key('roll-call-save')),
+      matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+    );
+    expect(tester.widget<ButtonStyleButton>(save).onPressed, isNull);
+    await tester.tap(mark('s2', _en.classAttendanceRollCallPresent));
+    await tester.pump();
+    expect(tester.widget<ButtonStyleButton>(save).onPressed, isNotNull);
+    await tester.tap(find.byKey(const Key('roll-call-save')));
+    await tester.pumpAndSettle();
+    expect(sent(api), [
+      {'student_id': 's1', 'status': 'ABSENT'},
+      {'student_id': 's2', 'status': 'PRESENT'},
+    ]);
+  });
+
+  for (final code in [
+    'ATTENDANCE_ROLL_CALL_NOT_NOW',
+    'ATTENDANCE_ROLL_CALL_INCOMPLETE',
+    'ATTENDANCE_ROLL_CALL_NOT_ROLL_CALL',
+  ]) {
+    testWidgets('refused: $code in the web\'s words', (tester) async {
+      await _openClass(tester, rollApi(save: (_) => apiError(409, code: code)));
+      await showSave(tester);
+      await tester.tap(find.byKey(const Key('roll-call-save')));
+      await tester.pumpAndSettle();
+      final text = switch (code) {
+        'ATTENDANCE_ROLL_CALL_NOT_NOW' =>
+          _en.classAttendanceRollCallErrorsATTENDANCEROLLCALLNOTNOW,
+        'ATTENDANCE_ROLL_CALL_INCOMPLETE' =>
+          _en.classAttendanceRollCallErrorsATTENDANCEROLLCALLINCOMPLETE,
+        _ => _en.classAttendanceRollCallErrorsATTENDANCEROLLCALLNOTROLLCALL,
+      };
+      expect(find.text(text), findsOneWidget);
+    });
+  }
+
+  testWidgets('outside the class time: says why, nothing to tick', (
+    tester,
+  ) async {
+    await _openClass(tester, rollApi(can: false, taken: true));
+    expect(find.byKey(const Key('roll-call-closed')), findsOneWidget);
+    expect(find.text(_en.classAttendanceRollCallClosedTaken), findsOneWidget);
+    expect(find.byKey(const Key('roll-call-save')), findsNothing);
+  });
+
+  testWidgets('a check-in class has no roll call', (tester) async {
+    await _openClass(tester, _api());
+    expect(find.byKey(const Key('roll-call')), findsNothing);
+  });
+
+  for (final (name, size) in [
+    ('a 360 px phone in Bangla', const Size(360, 780)),
+    ('a tablet in Bangla', const Size(1280, 800)),
+  ]) {
+    testWidgets(name, (tester) async {
+      tester.view.physicalSize = size * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final bn = AppLocalizationsBn();
+      await _openList(tester, rollApi(), lang: 'bn');
+      await tester.tap(find.byKey(const Key('session-$_slot')));
+      await tester.pumpAndSettle();
+      expect(find.text(bn.classAttendanceRollCallTitle), findsOneWidget);
+      await tester.tap(find.byKey(const Key('roll-call-mode-each')));
+      await tester.pump();
+      await showSave(tester);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

@@ -123,6 +123,7 @@ class IeltsProgressScreen extends ConsumerWidget {
         .when(
           loading: () => LoadingView(semanticsLabel: l10n.ieltsProgressTitle),
           error: (e, _) => ErrorView(
+            error: e,
             title: e is ApiException && e.statusCode == 404
                 ? l10n.ieltsProgressNotFound
                 : l10n.ieltsProgressLoadFailed,
@@ -358,6 +359,7 @@ class IeltsBandReportScreen extends ConsumerWidget {
         .when(
           loading: () => LoadingView(semanticsLabel: l10n.ieltsReportTitle),
           error: (e, _) => ErrorView(
+            error: e,
             title: e is ApiException && e.statusCode == 404
                 ? l10n.ieltsReportNotFound
                 : l10n.ieltsReportLoadFailed,

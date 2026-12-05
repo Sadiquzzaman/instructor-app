@@ -62,6 +62,68 @@ void teacherFlows() {
     );
   });
 
+  testWidgets('roll call: tick who is absent, then change it marking each', (
+    tester,
+  ) async {
+    // The server's roll: what the last roll call saved.
+    final marks = <String, String>{};
+    Map<String, Object?> day() => {
+      ..._attendance(),
+      'mode': 'ROLL_CALL',
+      'can_correct': false,
+      'can_take_roll_call': true,
+      'roll_call_taken': marks.isNotEmpty,
+      'students': [
+        for (final (id, name) in [('s1', 'Karim Hasan'), ('s2', 'Nadia Islam')])
+          {
+            'person': {'id': id, 'full_name': name, 'roll_no': id.substring(1)},
+            'role': 'STUDENT',
+            'status': marks[id] ?? 'OPEN',
+            'record': null,
+            'corrections': <Object>[],
+            'can_correct': false,
+          },
+      ],
+      'teachers': <Object>[],
+    };
+    final api = _school()
+      ..on('GET /attendance/sessions/$_slot/$_date', (_) => ok(day()))
+      ..on('POST /attendance/sessions/$_slot/$_date/roll-call', (r) {
+        for (final m in (r.body! as Map)['marks'] as List) {
+          marks[(m as Map)['student_id'] as String] = m['status'] as String;
+        }
+        return ok(day());
+      });
+    final c = await _signedIn(tester, api);
+    await _go(tester, c, '/attendance');
+    await tester.tap(find.byKey(const Key('session-$_slot')));
+    await tester.pumpAndSettle();
+
+    // Everyone present; Nadia is absent.
+    await _tap(tester, find.byKey(const Key('roll-absent-s2')));
+    await _tap(tester, find.byKey(const Key('roll-call-save')));
+    expect(marks, {'s1': 'PRESENT', 's2': 'ABSENT'});
+    expect(find.text(_en.classAttendanceRollCallTaken), findsWidgets);
+
+    // Karim left early: mark each, starting from what was saved.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const Key('roll-call-mode-each')));
+    await _tap(
+      tester,
+      find.descendant(
+        of: find.byKey(const Key('roll-each-s1')),
+        matching: find.text(_en.classAttendanceRollCallAbsent),
+      ),
+    );
+    await _tap(tester, find.byKey(const Key('roll-call-save')));
+    expect(marks, {'s1': 'ABSENT', 's2': 'ABSENT'});
+    expect(
+      api.to('POST /attendance/sessions/$_slot/$_date/roll-call'),
+      hasLength(2),
+    );
+  });
+
   testWidgets('approve a student\'s leave', (tester) async {
     final api = _school();
     final c = await _signedIn(tester, api);

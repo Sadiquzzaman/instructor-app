@@ -31,6 +31,9 @@ class FakeApi implements HttpClientAdapter {
   final routes = <String, FakeHandler>{};
   final requests = <FakeRequest>[];
 
+  /// Answers requests no route matches (default: 404).
+  FakeHandler? fallback;
+
   void on(String route, FakeHandler handler) => routes[route] = handler;
 
   List<FakeRequest> to(String route) =>
@@ -52,7 +55,7 @@ class FakeApi implements HttpClientAdapter {
       Map.of(options.queryParameters),
     );
     requests.add(request);
-    final handler = routes['${options.method} $path'];
+    final handler = routes['${options.method} $path'] ?? fallback;
     if (handler == null) {
       return _json(404, {
         'statusCode': 404,

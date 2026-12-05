@@ -27,6 +27,7 @@ class WorkspaceGate extends ConsumerWidget {
               Scaffold(body: LoadingView(semanticsLabel: l10n.uiLoading)),
           error: (e, _) => Scaffold(
             body: ErrorView(
+              error: e,
               title: l10n.uiErrorTitle,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(workspaceContextsProvider),

@@ -98,6 +98,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                   SizedBox(
                     height: 300,
                     child: ErrorView(
+                      error: e,
                       title: l10n.gradingDetailsLoadFailed,
                       retryLabel: l10n.uiErrorRetry,
                       onRetry: () =>
@@ -280,6 +281,7 @@ class _GradingDetailScreenState extends ConsumerState<GradingDetailScreen> {
           skipLoadingOnReload: true,
           loading: () => LoadingView(semanticsLabel: l10n.gradingDetailsTitle),
           error: (e, _) => ErrorView(
+            error: e,
             title: l10n.gradingDetailsLoadFailed,
             retryLabel: l10n.uiErrorRetry,
             onRetry: () =>
@@ -498,6 +500,7 @@ class _SubmissionScreenState extends ConsumerState<_SubmissionScreen> {
           child: sub.when(
             loading: () => LoadingView(semanticsLabel: l10n.gradingModalGrade),
             error: (e, _) => ErrorView(
+              error: e,
               title: l10n.gradingDetailsLoadFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(submissionForGradingProvider(_key)),

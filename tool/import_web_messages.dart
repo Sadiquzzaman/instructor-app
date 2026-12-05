@@ -88,6 +88,8 @@ const webNamespaces = [
   'ieltsReport',
   'ieltsConvert',
   'ieltsCourses',
+  'fees',
+  'help',
 ];
 
 const locales = ['en', 'bn'];

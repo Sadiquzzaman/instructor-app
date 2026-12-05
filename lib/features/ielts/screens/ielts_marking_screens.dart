@@ -152,6 +152,8 @@ class _IeltsMarkingListScreenState
                   SizedBox(
                     height: 260,
                     child: ErrorView(
+                      error: e,
+                      lockedTitle: l10n.ieltsTestsNotAvailable,
                       title: e is ApiException && e.statusCode == 403
                           ? l10n.ieltsTestsNotAvailable
                           : l10n.ieltsMarkingLoadFailed,
@@ -316,6 +318,7 @@ class _IeltsMarkWritingScreenState
         .when(
           loading: () => LoadingView(semanticsLabel: l10n.ieltsMarkingTitle),
           error: (e, _) => ErrorView(
+            error: e,
             title: e is ApiException && e.statusCode == 409
                 ? l10n.ieltsMarkingNotHandedIn
                 : l10n.ieltsMarkingLoadFailed,

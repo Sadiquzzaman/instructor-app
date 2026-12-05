@@ -221,6 +221,8 @@ class IeltsOpeningsScreen extends ConsumerWidget {
     if (test.hasError) {
       final e = test.error;
       return ErrorView(
+        error: test.error,
+        lockedTitle: l10n.ieltsTestsNotAvailable,
         title: e is ApiException && e.statusCode == 403
             ? l10n.ieltsTestsNotAvailable
             : l10n.ieltsOpeningsLoadFailed,
@@ -271,6 +273,7 @@ class IeltsOpeningsScreen extends ConsumerWidget {
                   SizedBox(
                     height: 260,
                     child: ErrorView(
+                      error: e,
                       title: l10n.ieltsOpeningsLoadFailed,
                       retryLabel: l10n.uiErrorRetry,
                       onRetry: () =>
@@ -610,6 +613,7 @@ class _Results extends ConsumerWidget {
               loading: () =>
                   LoadingView(semanticsLabel: l10n.ieltsOpeningsResultsCaption),
               error: (e, _) => ErrorView(
+                error: e,
                 title: l10n.ieltsOpeningsLoadFailed,
                 retryLabel: l10n.uiErrorRetry,
                 onRetry: () => ref.invalidate(ieltsResultsProvider(opening.id)),

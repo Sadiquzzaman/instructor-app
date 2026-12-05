@@ -48,7 +48,8 @@ class ClassesScreen extends ConsumerWidget {
           loading: () => LoadingView(
             semanticsLabel: ref.levels(context, l10n.classesTitle),
           ),
-          error: (_, _) => ErrorView(
+          error: (e, _) => ErrorView(
+            error: e,
             title: ref.levels(context, l10n.classesNotFound),
             retryLabel: l10n.uiErrorRetry,
             onRetry: () => ref.invalidate(myClassesProvider),
@@ -176,6 +177,7 @@ class ClassDetailScreen extends ConsumerWidget {
               e is ApiException && (e.statusCode == 404 || e.statusCode == 403)
               ? notFound()
               : ErrorView(
+                  error: e,
                   title: ref.levels(context, l10n.classesNotFound),
                   retryLabel: l10n.uiErrorRetry,
                   onRetry: () => ref.invalidate(classDetailProvider(id)),
@@ -311,9 +313,10 @@ class _ClassTests extends ConsumerWidget {
             height: 160,
             child: LoadingView(semanticsLabel: l10n.classesTabsTests),
           ),
-          error: (_, _) => SizedBox(
+          error: (e, _) => SizedBox(
             height: 260,
             child: ErrorView(
+              error: e,
               title: l10n.testsResultsFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(classTestsProvider(classId)),

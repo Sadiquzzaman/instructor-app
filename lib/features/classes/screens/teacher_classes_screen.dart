@@ -215,6 +215,7 @@ class _TeacherClassesScreenState extends ConsumerState<TeacherClassesScreen> {
                   SizedBox(
                     height: 300,
                     child: ErrorView(
+                      error: e,
                       title: ref.levels(context, l10n.classesNotFound),
                       retryLabel: l10n.uiErrorRetry,
                       onRetry: () => ref.invalidate(teacherClassesProvider),
@@ -754,6 +755,7 @@ class _TeacherClassScreenState extends ConsumerState<TeacherClassScreen> {
               e is ApiException && (e.statusCode == 404 || e.statusCode == 403)
               ? _notFound()
               : ErrorView(
+                  error: e,
                   title: ref.levels(context, l10n.classesNotFound),
                   retryLabel: l10n.uiErrorRetry,
                   onRetry: () =>

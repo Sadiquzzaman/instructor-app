@@ -51,6 +51,7 @@ String? featureName(AppLocalizations l10n, String key) => switch (key) {
   'integrity' => l10n.featuresCatalogIntegrityName,
   'live_classes' => l10n.featuresCatalogLiveClassesName,
   'live_class_links' => l10n.featuresCatalogLiveClassLinksName,
+  'fees' => l10n.featuresCatalogFeesName,
   _ => null,
 };
 
@@ -109,6 +110,7 @@ String? featureDescription(AppLocalizations l10n, String key) => switch (key) {
   'integrity' => l10n.featuresCatalogIntegrityDescription,
   'live_classes' => l10n.featuresCatalogLiveClassesDescription,
   'live_class_links' => l10n.featuresCatalogLiveClassLinksDescription,
+  'fees' => l10n.featuresCatalogFeesDescription,
   _ => null,
 };
 
@@ -127,5 +129,6 @@ String? featureGroupName(AppLocalizations l10n, String group) =>
       'Resources' => l10n.featuresGroupsResources,
       'IELTS' => l10n.featuresGroupsIELTS,
       'Integrity' => l10n.featuresGroupsIntegrity,
+      'Fees' => l10n.featuresGroupsFees,
       _ => null,
     };

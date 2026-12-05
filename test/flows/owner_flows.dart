@@ -8,6 +8,7 @@ import 'package:instructor_app/features/organization/screens/organization_overvi
 import 'package:instructor_app/l10n/generated/app_localizations_en.dart';
 
 import '../helpers/fake_api.dart';
+import '../helpers/fake_fees.dart';
 import '../helpers/pump_app.dart';
 
 /// An owner's main flows (Stage 3 plan, PR 13), end to end through the
@@ -86,6 +87,58 @@ void ownerFlows() {
     await tester.pumpAndSettle();
     expect(api.to('POST /sessions/se1/close'), hasLength(1));
     expect(find.text(_en.academicsSessionsClosed), findsOneWidget);
+  });
+
+  testWidgets('fees: part pay, pay the rest, void, discount, remind', (
+    tester,
+  ) async {
+    final server = FakeFeeServer();
+    final api = fakeFeesApi(server);
+    final c = await _signedIn(tester, api);
+    await _go(tester, c, '/fees');
+    Future<void> settle() async {
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+    }
+
+    // Karim pays ৳600 cash, then the rest from the row.
+    await _tap(tester, find.byKey(const Key('fee-payments-st1')));
+    await tester.enterText(find.byKey(const Key('pay-amount')), '600');
+    await _tap(tester, find.byKey(const Key('pay-save')));
+    expect(server.due('d1').paid, 600);
+    Navigator.of(tester.element(find.byKey(const Key('pay-done')))).pop();
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const Key('fee-full-st1')));
+    expect(
+      (api.to('POST /fees/dues/d1/payments').last.body! as Map)['amount'],
+      900.0,
+    );
+    expect(server.due('d1').status, 'PAID');
+    await settle();
+
+    // Nadia's bKash payment was for someone else: void it.
+    await _tap(tester, find.byKey(const Key('fee-payments-st2')));
+    await _tap(tester, find.byKey(const Key('void-p1')));
+    await tester.enterText(
+      find.byKey(const Key('void-reason')),
+      'Recorded for the wrong student',
+    );
+    await _tap(tester, find.byKey(const Key('void-confirm')));
+    expect(server.due('d2').status, 'UNPAID');
+    Navigator.of(tester.element(find.byKey(const Key('pay-done')))).pop();
+    await tester.pumpAndSettle();
+    await settle();
+
+    // She gets ৳500 off, then her guardians are reminded.
+    await _tap(tester, find.byKey(const Key('fee-discount-st2')));
+    await _tap(tester, find.byKey(const Key('discount-DISCOUNT_AMOUNT')));
+    await tester.enterText(find.byKey(const Key('discount-value')), '500');
+    await _tap(tester, find.byKey(const Key('discount-save')));
+    expect(server.due('d2').outstanding, 1000);
+    await settle();
+    await _tap(tester, find.byKey(const Key('fees-remind')));
+    await _tap(tester, find.byKey(const Key('fees-remind-confirm')));
+    expect(api.to('POST /fees/sections/$feeSection/reminders'), hasLength(1));
   });
 }
 

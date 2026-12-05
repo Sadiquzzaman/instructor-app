@@ -112,7 +112,8 @@ class TestsScreen extends ConsumerWidget {
         constraints: const BoxConstraints(maxWidth: 720),
         child: tests.when(
           loading: () => LoadingView(semanticsLabel: l10n.testsTitle),
-          error: (_, _) => ErrorView(
+          error: (e, _) => ErrorView(
+            error: e,
             title: l10n.testsResultsFailed,
             retryLabel: l10n.uiErrorRetry,
             onRetry: () => ref.invalidate(myTestsProvider),

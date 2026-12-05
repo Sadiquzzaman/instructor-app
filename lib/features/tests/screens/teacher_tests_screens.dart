@@ -148,6 +148,7 @@ class _TeacherTestsScreenState extends ConsumerState<TeacherTestsScreen> {
                           title: l10n.featuresLockedTitle,
                         )
                       : ErrorView(
+                          error: e,
                           title: l10n.testsResultsFailed,
                           retryLabel: l10n.uiErrorRetry,
                           onRetry: () => ref.invalidate(teacherTestsProvider),
@@ -205,9 +206,10 @@ class TeacherClassTests extends ConsumerWidget {
             height: 160,
             child: LoadingView(semanticsLabel: l10n.testsTitle),
           ),
-          error: (_, _) => SizedBox(
+          error: (e, _) => SizedBox(
             height: 260,
             child: ErrorView(
+              error: e,
               title: l10n.testsResultsFailed,
               retryLabel: l10n.uiErrorRetry,
               onRetry: () => ref.invalidate(teacherClassTestsProvider(classId)),
@@ -310,6 +312,7 @@ class _TeacherTestScreenState extends ConsumerState<TeacherTestScreen> {
               e is ApiException && (e.statusCode == 404 || e.statusCode == 403)
               ? notFound()
               : ErrorView(
+                  error: e,
                   title: l10n.testsResultsFailed,
                   retryLabel: l10n.uiErrorRetry,
                   onRetry: () => ref.invalidate(teacherTestProvider(widget.id)),
