@@ -10,6 +10,7 @@ import 'package:instructor_app/core/auth/session.dart';
 import 'package:instructor_app/features/today/screens/today_screen.dart';
 import 'package:instructor_app/features/shell/menu/menu_panel.dart';
 import 'package:instructor_app/features/shell/screens/not_yet_screen.dart';
+import 'package:instructor_app/features/help/help_screen.dart';
 import 'package:instructor_app/features/shell/widgets/api_error_handling.dart';
 
 import '../../helpers/fake_api.dart';
@@ -53,9 +54,15 @@ Session _ielts() => Session.fromPayload(
 );
 
 void main() {
-  testWidgets('phone: the drawer has the student\'s menu; a page not built '
-      'yet says to use the website', (tester) async {
-    await pumpInstructorApp(tester, api: _api(), session: testSession());
+  testWidgets('phone: the drawer has the student\'s menu; Help opens the '
+      'website\'s guides; a page not built yet says to use the website', (
+    tester,
+  ) async {
+    final app = await pumpInstructorApp(
+      tester,
+      api: _api(),
+      session: testSession(),
+    );
     expect(find.byType(TodayScreen), findsOneWidget);
     // The workspace in the top bar.
     expect(find.text('Demo School'), findsOneWidget);
@@ -64,8 +71,13 @@ void main() {
     expect(_inMenu('Today'), findsOneWidget);
     expect(find.text('Sign out'), findsOneWidget);
 
-    // Today is built (Stage 1); Help is not in the app.
+    // Help explains and opens the website's guides (tes-taker #367).
     await tester.tap(_inMenu('Help'));
+    await tester.pumpAndSettle();
+    expect(find.byType(HelpScreen), findsOneWidget);
+
+    // A menu page the app does not have yet (the web's newest pages).
+    app.read(routerProvider).go(appMenuPages.first.route);
     await tester.pumpAndSettle();
     expect(find.byType(NotYetScreen), findsOneWidget);
     expect(

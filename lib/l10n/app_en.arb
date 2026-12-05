@@ -10205,5 +10205,7 @@
   "appTestEditOnWebsiteTitle": "Edit this test on the website",
   "appTestEditOnWebsiteBody": "This test has formatting, maths, media or question types the app can't edit yet. To keep it exactly as it is, edit it on the website.",
   "appTestEditOnWebsite": "Edit on the website",
-  "appIeltsPartFormatted": "This text has formatting the app can't edit yet, so it is shown as it is. Edit it on the website."
+  "appIeltsPartFormatted": "This text has formatting the app can't edit yet, so it is shown as it is. Edit it on the website.",
+  "appHelpBody": "Guides for what you can do in Instructor, for your role, in Bangla and English. They open on the website; sign in there if it asks.",
+  "appHelpOpen": "Open Help"
 }
