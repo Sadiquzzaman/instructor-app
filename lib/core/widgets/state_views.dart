@@ -91,7 +91,9 @@ class ErrorView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final e = error;
-    final session = ref.watch(sessionProvider);
+    // The session only matters for an API refusal (and is read only then,
+    // so the view also works outside the app's providers).
+    final session = e is ApiException ? ref.watch(sessionProvider) : null;
     // Signed in with no school (an individual student or teacher): the
     // server refuses school pages with 403 "Choose a workspace first". Say
     // so, as the web's workspace gate does, instead of offering a retry.
