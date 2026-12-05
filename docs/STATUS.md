@@ -2,9 +2,11 @@
 
 Updated in every pull request, so the owner and the backend session can see where the app is.
 
-**Last updated:** 24 Nov 2026
+**Last updated:** 6 Dec 2026
 
-**Full report (updated 24 Nov):** [APP-REPORT.md](APP-REPORT.md). In short: stages 0–5 are built and every role with a demo account, including IELTS, was walked on beta with a release build (test build 137) on the emulator at phone and tablet size; the phone gaps worth doing are done (join links, discussion editing, notification settings, become a teacher, Reading highlights); store material is ready ([store/](store/), [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md), [RELEASING.md](RELEASING.md)); release 0.1.0 goes to `main`. Left for people: store accounts, approving the privacy policy, the upload key secrets, a real-phone walk, the iPhone check, and the backend's account deletion (tes-taker#358) and web pages (#359).
+**Version 0.2.0 (5–6 Dec).** The app catches up with the server: account deletion (#125, tes-taker#364), Help opening the website's guides (#124), switched-off features shown as locked (#126, tes-taker#368), roll call in both of the web's ways (#127, tes-taker#369), monthly fees (#128, tes-taker#370), and a page for people in no school (#130). Flow tests (#129, #133), store guides (#131) and version 0.2.0 (#132) followed. 827 automated tests pass. The beta walk of all 24 accounts at phone (en) and tablet (bn) size is clean: [BETA-WALK-0.2.0.md](BETA-WALK-0.2.0.md). Store steps for the owner and Jubaer: [store/play-console.md](store/play-console.md), [store/ios-appstore.md](store/ios-appstore.md). Open with the backend: tes-taker#359 (privacy and deletion pages), #373 (see your own feature requests, including rejected ones), #374 (beta data for fees, roll call and deletion tests).
+
+**Full report (updated 6 Dec):** [APP-REPORT.md](APP-REPORT.md). In short: stages 0–5 are built and every role with a demo account, including IELTS, was walked on beta with a release build (test build 137) on the emulator at phone and tablet size; the phone gaps worth doing are done (join links, discussion editing, notification settings, become a teacher, Reading highlights); store material is ready ([store/](store/), [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md), [RELEASING.md](RELEASING.md)); release 0.1.0 goes to `main`. Left for people: store accounts, approving the privacy policy, the upload key secrets, a real-phone walk, the iPhone check, and the backend's account deletion (tes-taker#358) and web pages (#359).
 
 ## Current stage
 
@@ -133,10 +135,12 @@ Updated in every pull request, so the owner and the backend session can see wher
 | [tes-taker#351](https://github.com/Sadiquzzaman/tes-taker/issues/351) | A code for "Result has not been published yet" | Done | Closed 24 Nov; the app tells "not published" from "another workspace" (#107) |
 | [tes-taker#352](https://github.com/Sadiquzzaman/tes-taker/issues/352) | Demo IELTS accounts on beta | Done | Closed 24 Nov; IELTS walked on beta (#112) |
 | [tes-taker#353](https://github.com/Sadiquzzaman/tes-taker/issues/353) | IELTS true/false name | Done | Closed 24 Nov; web and app both send `true-false-not-given` |
-| [tes-taker#358](https://github.com/Sadiquzzaman/tes-taker/issues/358) | Account deletion (deactivate and anonymise) | High | Both stores need it; the app's screen comes when it is on beta |
+| [tes-taker#358](https://github.com/Sadiquzzaman/tes-taker/issues/358) | Account deletion (deactivate and anonymise) | Done | Closed; built on the server as #364, in the app as Account → Delete account (#125) |
 | [tes-taker#359](https://github.com/Sadiquzzaman/tes-taker/issues/359) | Privacy policy and account-deletion web pages | High | Both stores need the URLs; the text is the owner's to approve |
-| [tes-taker#360](https://github.com/Sadiquzzaman/tes-taker/issues/360) | A branch-manager demo account | Medium | Branch manager not checked on beta |
-| [tes-taker#361](https://github.com/Sadiquzzaman/tes-taker/issues/361) | `assetlinks.json` for share links | Medium | Links open the app only when people choose it, or by pasting |
+| [tes-taker#360](https://github.com/Sadiquzzaman/tes-taker/issues/360) | A branch-manager demo account | Done | Closed; demo.branch and ielts.branch walked on beta (0.2.0) |
+| [tes-taker#361](https://github.com/Sadiquzzaman/tes-taker/issues/361) | `assetlinks.json` for share links | Done | Closed; live on the website |
+| [tes-taker#373](https://github.com/Sadiquzzaman/tes-taker/issues/373) | `GET /me/feature-requests`: see your own requests, pending and rejected | Medium | The Features page can ask for a feature but cannot show REJECTED until this exists |
+| [tes-taker#374](https://github.com/Sadiquzzaman/tes-taker/issues/374) | Beta data for 0.2.0: fees and roll call on in Demo School, three throwaway accounts | Medium | Fee payments, roll-call saves and deletion are tested on the fake server only; on beta they were walked, not used |
 
 ## Waiting on the backend (planned, no issue needed)
 
@@ -152,4 +156,4 @@ Live classes are postponed by the owner and left out of every stage.
 See [APP-REPORT.md §8](APP-REPORT.md#8-steps-left-for-people):
 - **owner:** store accounts, the upload key's backup and GitHub secrets, approving the privacy draft, listing texts and target age, a real-phone walk, and production when it is live;
 - **Jubaer:** the iPhone check on his Mac, and App Store screenshots;
-- **backend:** #358, #359, #360, #361.
+- **backend:** #359, #373, #374.
