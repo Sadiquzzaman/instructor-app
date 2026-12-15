@@ -11,6 +11,7 @@ import 'package:instructor_app/core/time/org_time.dart';
 import 'package:instructor_app/core/widgets/state_views.dart';
 import 'package:instructor_app/features/notifications/data/notifications_repository.dart';
 import 'package:instructor_app/features/notifications/state/inbox_controller.dart';
+import 'package:instructor_app/features/plan/data/feature_catalog.dart';
 import 'package:instructor_app/features/shell/data/entitlements.dart';
 
 /// The inbox (the web's bell panel): newest first, unread marked, more on
@@ -47,7 +48,11 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     final link = item.link;
     // A feature request was approved or rejected (feature_request.granted /
     // .rejected, tes-taker #368): what the plan allows may have changed.
-    if (link == AppRoutes.features) ref.invalidate(entitlementsProvider);
+    if (link == AppRoutes.features) {
+      ref
+        ..invalidate(entitlementsProvider)
+        ..invalidate(myFeatureRequestsProvider);
+    }
     if (link != null && AppRoutes.isAppPage(link) && mounted) {
       context.go(link);
     }

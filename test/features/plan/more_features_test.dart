@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:instructor_app/core/auth/session.dart';
+import 'package:instructor_app/core/widgets/app_button.dart';
 import 'package:instructor_app/core/routing/app_router.dart';
 import 'package:instructor_app/features/plan/data/feature_catalog.dart';
 import 'package:instructor_app/features/plan/data/feature_names.g.dart';
@@ -48,23 +49,28 @@ const _catalog = [
   {'key': 'brand_new_thing', 'group': 'Performance', 'label': 'Brand new'},
 ];
 
-FakeApi _api({FakeHandler? catalog, FakeHandler? request}) => FakeApi()
-  ..on('GET /auth/contexts', (_) => ok(<Object>[]))
-  ..on(
-    'GET /me/entitlements',
-    (_) => ok({
-      'plan': {'name': 'Starter'},
-      'features': {'allow_graded_questions': true, 'allow_model_tests': false},
-      'limits': <String, num>{},
-    }),
-  )
-  ..on('GET /me/notifications/unread-count', (_) => ok({'count': 0}))
-  ..on('GET /workspace/level-labels', (_) => ok(<String, Object>{}))
-  ..on(
-    'GET /subscriptions/feature-catalog',
-    catalog ?? (_) => ok({'features': _catalog, 'limits': <Object>[]}),
-  )
-  ..on('POST /me/feature-requests', request ?? (_) => ok({'id': 'fr-1'}));
+FakeApi _api({FakeHandler? catalog, FakeHandler? request, FakeHandler? mine}) =>
+    FakeApi()
+      ..on('GET /auth/contexts', (_) => ok(<Object>[]))
+      ..on(
+        'GET /me/entitlements',
+        (_) => ok({
+          'plan': {'name': 'Starter'},
+          'features': {
+            'allow_graded_questions': true,
+            'allow_model_tests': false,
+          },
+          'limits': <String, num>{},
+        }),
+      )
+      ..on('GET /me/notifications/unread-count', (_) => ok({'count': 0}))
+      ..on('GET /workspace/level-labels', (_) => ok(<String, Object>{}))
+      ..on(
+        'GET /subscriptions/feature-catalog',
+        catalog ?? (_) => ok({'features': _catalog, 'limits': <Object>[]}),
+      )
+      ..on('POST /me/feature-requests', request ?? (_) => ok({'id': 'fr-1'}))
+      ..on('GET /me/feature-requests', mine ?? (_) => ok(<Object>[]));
 
 Future<ProviderContainer> _open(
   WidgetTester tester,
@@ -315,5 +321,212 @@ void main() {
       expect(find.text(_en.featuresLockedMemberMessage), findsOneWidget);
       expect(find.text(_en.featuresLockedMoreFeatures), findsNothing);
     });
+  });
+
+  group('my requests (tes-taker #373)', () {
+    Map<String, Object?> req(String key, String status, [String? why]) => {
+      'feature_key': key,
+      'status': status,
+      'note': null,
+      'decision_note': why,
+      'created_at': '2026-12-10T04:00:00.000Z',
+      'handled_at': null,
+    };
+
+    test('reads each status; granted, closed and unknown show nothing', () {
+      FeatureRequestStatus s(String status) =>
+          FeatureRequest.fromJson(req('x', status))!.status;
+      expect(s('PENDING'), FeatureRequestStatus.pending);
+      expect(s('REJECTED'), FeatureRequestStatus.rejected);
+      expect(s('GRANTED'), FeatureRequestStatus.none);
+      expect(s('CLOSED'), FeatureRequestStatus.none);
+      expect(s('SOMETHING_NEW'), FeatureRequestStatus.none);
+      expect(FeatureRequest.fromJson(req('x', 'REJECTED', '  '))!.reason, null);
+      expect(
+        FeatureRequest.fromJson(req('x', 'REJECTED', ' Not this term '))!
+            .reason,
+        'Not this term',
+      );
+      expect(FeatureRequest.fromJson({'status': 'PENDING'}), isNull);
+      expect(FeatureRequest.fromJson('nonsense'), isNull);
+    });
+
+    testWidgets('a pending request shows "Requested" and no button', (
+      tester,
+    ) async {
+      await _open(
+        tester,
+        _api(mine: (_) => ok([req('allow_model_tests', 'PENDING')])),
+      );
+      expect(
+        _inRow('allow_model_tests', find.text(_en.featuresPageRequested)),
+        findsOneWidget,
+      );
+      expect(_inRow('allow_model_tests', find.byType(AppButton)), findsNothing);
+    });
+
+    testWidgets('a rejected one shows why, and can be asked again', (
+      tester,
+    ) async {
+      var asked = false;
+      final api = _api(
+        mine: (_) => ok([
+          req(
+            'allow_model_tests',
+            asked ? 'PENDING' : 'REJECTED',
+            asked ? null : 'Not on the free plan',
+          ),
+        ]),
+        request: (_) {
+          asked = true;
+          return ok({'id': 'fr-2'});
+        },
+      );
+      await _open(tester, api);
+      expect(
+        _inRow('allow_model_tests', find.text(_en.featuresPageRejected)),
+        findsOneWidget,
+      );
+      expect(
+        find.text(_en.featuresPageRejectedReason('Not on the free plan')),
+        findsOneWidget,
+      );
+      expect(
+        _inRow('allow_model_tests', find.text(_en.featuresPageRequest)),
+        findsNothing,
+      );
+      await tester.tap(
+        _inRow('allow_model_tests', find.text(_en.featuresPageRequestAgain)),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_en.featuresPageSend));
+      await tester.pumpAndSettle();
+      expect(api.to('POST /me/feature-requests').single.body, {
+        'feature_key': 'allow_model_tests',
+      });
+      // Loaded again after asking: now pending.
+      expect(api.to('GET /me/feature-requests'), hasLength(2));
+      expect(
+        _inRow('allow_model_tests', find.text(_en.featuresPageRequested)),
+        findsOneWidget,
+      );
+      expect(
+        find.text(_en.featuresPageRejectedReason('Not on the free plan')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('rejected without a reason: no reason line', (tester) async {
+      await _open(
+        tester,
+        _api(mine: (_) => ok([req('allow_model_tests', 'REJECTED')])),
+      );
+      expect(
+        _inRow('allow_model_tests', find.text(_en.featuresPageRejected)),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('feature-rejected-reason-allow_model_tests')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('closed and granted requests leave "Request" as it was', (
+      tester,
+    ) async {
+      await _open(
+        tester,
+        _api(
+          mine: (_) => ok([
+            req('allow_model_tests', 'CLOSED'),
+            req('allow_graded_questions', 'GRANTED'),
+          ]),
+        ),
+      );
+      expect(
+        _inRow('allow_model_tests', find.text(_en.featuresPageLocked)),
+        findsOneWidget,
+      );
+      expect(
+        _inRow('allow_model_tests', find.text(_en.featuresPageRequest)),
+        findsOneWidget,
+      );
+      expect(
+        _inRow('allow_graded_questions', find.text(_en.featuresPageIncluded)),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a feature on in the plan says "Included" even if rejected '
+        'earlier', (tester) async {
+      await _open(
+        tester,
+        _api(mine: (_) => ok([req('allow_graded_questions', 'REJECTED', 'x')])),
+      );
+      expect(
+        _inRow('allow_graded_questions', find.text(_en.featuresPageIncluded)),
+        findsOneWidget,
+      );
+      expect(find.text(_en.featuresPageRejectedReason('x')), findsNothing);
+    });
+
+    for (final (name, error) in [
+      (
+        'not allowed (403 FEATURE_REQUEST_NOT_ALLOWED)',
+        apiError(403, code: 'FEATURE_REQUEST_NOT_ALLOWED'),
+      ),
+      ('a server error', apiError(500)),
+    ]) {
+      testWidgets('requests that fail to load ($name) leave the page usable', (
+        tester,
+      ) async {
+        await _open(tester, _api(mine: (_) => error));
+        expect(find.text(_en.featuresPageLoadFailed), findsNothing);
+        expect(
+          _inRow('allow_model_tests', find.text(_en.featuresPageRequest)),
+          findsOneWidget,
+        );
+      });
+    }
+
+    testWidgets('a teacher member never asks for them', (tester) async {
+      final api = _api();
+      await _open(tester, api, session: _teacher(memberRole: 'TEACHER'));
+      expect(api.to('GET /me/feature-requests'), isEmpty);
+    });
+
+    for (final (name, size) in [
+      ('a 360 px phone in Bangla', const Size(360, 780)),
+      ('a tablet in Bangla', const Size(1280, 800)),
+    ]) {
+      testWidgets('rejected on $name', (tester) async {
+        tester.view.physicalSize = size * 3;
+        tester.view.devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        final bn = AppLocalizationsBn();
+        await _open(
+          tester,
+          _api(
+            mine: (_) => ok([
+              req(
+                'allow_model_tests',
+                'REJECTED',
+                'এই প্ল্যানে মডেল টেস্ট নেই, পরের মাসে আবার জানাবেন',
+              ),
+            ]),
+          ),
+          lang: 'bn',
+        );
+        expect(
+          _inRow('allow_model_tests', find.text(bn.featuresPageRejected)),
+          findsOneWidget,
+        );
+        expect(
+          _inRow('allow_model_tests', find.text(bn.featuresPageRequestAgain)),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

@@ -42,6 +42,7 @@ class _MoreFeaturesScreenState extends ConsumerState<MoreFeaturesScreen> {
     );
     if (sent != true || !mounted) return;
     setState(() => _requested.add(feature.key));
+    ref.invalidate(myFeatureRequestsProvider);
     final l10n = context.l10n;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -64,6 +65,9 @@ class _MoreFeaturesScreenState extends ConsumerState<MoreFeaturesScreen> {
     }
     final catalog = ref.watch(featureCatalogProvider);
     final entitlements = ref.watch(entitlementsProvider);
+    // Pending and rejected requests (tes-taker #373). While they load, or if
+    // they cannot, locked features simply offer "Request".
+    final mine = ref.watch(myFeatureRequestsProvider).value ?? const {};
     void retry() {
       ref.invalidate(featureCatalogProvider);
       ref.invalidate(entitlementsProvider);
@@ -136,7 +140,15 @@ class _MoreFeaturesScreenState extends ConsumerState<MoreFeaturesScreen> {
                           description:
                               featureDescription(l10n, f.key) ?? f.description,
                           included: plan.has(f.key),
-                          requested: _requested.contains(f.key),
+                          requested:
+                              _requested.contains(f.key) ||
+                              mine[f.key]?.status ==
+                                  FeatureRequestStatus.pending,
+                          rejected:
+                              mine[f.key]?.status ==
+                                  FeatureRequestStatus.rejected
+                              ? mine[f.key]
+                              : null,
                           onRequest: () => _request(f),
                         ),
                       ],
@@ -158,6 +170,7 @@ class _FeatureRow extends StatelessWidget {
     required this.description,
     required this.included,
     required this.requested,
+    required this.rejected,
     required this.onRequest,
     super.key,
   });
@@ -166,6 +179,9 @@ class _FeatureRow extends StatelessWidget {
   final String? description;
   final bool included;
   final bool requested;
+
+  /// The latest request was rejected (and not asked again on this visit).
+  final FeatureRequest? rejected;
   final VoidCallback onRequest;
 
   @override
@@ -177,6 +193,8 @@ class _FeatureRow extends StatelessWidget {
         ? StatusPill(label: l10n.featuresPageIncluded, tone: StatusTone.success)
         : requested
         ? StatusPill(label: l10n.featuresPageRequested, tone: StatusTone.info)
+        : rejected != null
+        ? StatusPill(label: l10n.featuresPageRejected, tone: StatusTone.danger)
         : StatusPill(label: l10n.featuresPageLocked);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -201,6 +219,14 @@ class _FeatureRow extends StatelessWidget {
             style: text.bodyMedium?.copyWith(color: colors.inkMuted),
           ),
         ],
+        if (!included && !requested && rejected?.reason != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            l10n.featuresPageRejectedReason(rejected!.reason!),
+            key: Key('feature-rejected-reason-${rejected!.featureKey}'),
+            style: text.bodyMedium?.copyWith(color: colors.danger),
+          ),
+        ],
         if (!included && !requested) ...[
           const SizedBox(height: AppSpacing.sm),
           Align(
@@ -210,7 +236,9 @@ class _FeatureRow extends StatelessWidget {
               excludeSemantics: true,
               button: true,
               child: AppButton(
-                label: l10n.featuresPageRequest,
+                label: rejected != null
+                    ? l10n.featuresPageRequestAgain
+                    : l10n.featuresPageRequest,
                 variant: AppButtonVariant.secondary,
                 onPressed: onRequest,
               ),

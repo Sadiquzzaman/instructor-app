@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:instructor_app/core/api/api_exception.dart';
 import 'package:instructor_app/core/api/api_client.dart';
 import 'package:instructor_app/core/api/api_providers.dart';
 
@@ -40,6 +41,49 @@ class CatalogFeature {
   }
 }
 
+/// Where the workspace's latest request for a feature stands
+/// (`GET /me/feature-requests`, tes-taker #373).
+enum FeatureRequestStatus {
+  pending,
+  rejected,
+
+  /// Granted, closed without switching it on, or a status this app does not
+  /// know: nothing to show (the plan says whether the feature is on).
+  none,
+}
+
+/// The workspace's latest request for one feature.
+@immutable
+class FeatureRequest {
+  const FeatureRequest({
+    required this.featureKey,
+    required this.status,
+    this.reason,
+  });
+
+  final String featureKey;
+  final FeatureRequestStatus status;
+
+  /// Why it was rejected (`decision_note`), when the platform gave one.
+  final String? reason;
+
+  static FeatureRequest? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final key = json['feature_key'];
+    if (key is! String || key.isEmpty) return null;
+    final note = json['decision_note'];
+    return FeatureRequest(
+      featureKey: key,
+      status: switch (json['status']) {
+        'PENDING' => FeatureRequestStatus.pending,
+        'REJECTED' => FeatureRequestStatus.rejected,
+        _ => FeatureRequestStatus.none,
+      },
+      reason: note is String && note.trim().isNotEmpty ? note.trim() : null,
+    );
+  }
+}
+
 /// The catalog's features grouped in the API's order (the web's MoreFeatures).
 List<(String group, List<CatalogFeature> features)> groupFeatures(
   List<CatalogFeature> features,
@@ -67,6 +111,24 @@ class FeatureCatalogRepository {
     ];
   }
 
+  /// The workspace's latest request per feature, by feature key. Only owners
+  /// and admins may ask; anyone else (403 FEATURE_REQUEST_NOT_ALLOWED) has
+  /// none to show.
+  Future<Map<String, FeatureRequest>> mine() async {
+    final Object? payload;
+    try {
+      payload = (await _api.get('/me/feature-requests')).payload;
+    } on ApiException catch (e) {
+      if (e.code == 'FEATURE_REQUEST_NOT_ALLOWED') return const {};
+      rethrow;
+    }
+    final requests = [
+      if (payload is List)
+        for (final item in payload) ?FeatureRequest.fromJson(item),
+    ];
+    return {for (final r in requests) r.featureKey: r};
+  }
+
   /// Asks the platform for [featureKey] in the current workspace. Asking
   /// again while a request is open is fine: the server keeps the first.
   Future<void> request(String featureKey, {String? note}) async {
@@ -90,3 +152,11 @@ final featureCatalogProvider = FutureProvider.autoDispose<List<CatalogFeature>>(
   (ref) => ref.watch(featureCatalogRepositoryProvider).catalog(),
   retry: (retryCount, error) => null,
 );
+
+/// The workspace's own feature requests. A failure leaves the page usable:
+/// the screen then shows every locked feature as "Request".
+final myFeatureRequestsProvider =
+    FutureProvider.autoDispose<Map<String, FeatureRequest>>((ref) {
+      ref.watch(workspaceKeyProvider);
+      return ref.watch(featureCatalogRepositoryProvider).mine();
+    }, retry: (retryCount, error) => null);
