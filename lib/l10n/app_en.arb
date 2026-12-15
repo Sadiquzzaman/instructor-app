@@ -710,6 +710,16 @@
   "featuresPageLoadFailed": "The features did not load.",
   "featuresPageMembersTitle": "Plan features are managed by your owner or admin",
   "featuresPageMembersDetail": "Your organisation's owner or an admin sees what the plan includes and can ask for more. Ask them if you need a feature.",
+  "featuresPageRejected": "Not approved",
+  "featuresPageRejectedReason": "Not approved: {reason}",
+  "@featuresPageRejectedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresPageRequestAgain": "Request again",
   "featuresGroupsQuestion": "Questions",
   "featuresGroupsBranding": "Branding",
   "featuresGroupsAnalytics": "Analytics",
