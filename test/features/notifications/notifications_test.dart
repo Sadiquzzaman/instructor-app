@@ -155,10 +155,11 @@ void main() {
   });
 
   testWidgets('a feature request answer reloads the plan, then opens More '
-      'features', (tester) async {
+      'features with the requests', (tester) async {
     final api = _api(
       page1: [_item('n1', link: AppRoutes.features, title: 'Not approved')],
     );
+    api.on('GET /me/feature-requests', (_) => ok(<Object>[]));
     // An owner on a tablet: the menu is on screen and uses the plan.
     tester.view.physicalSize = const Size(1280, 900);
     tester.view.devicePixelRatio = 1;
@@ -181,6 +182,8 @@ void main() {
     await tester.tap(find.text('Not approved n1'));
     await tester.pumpAndSettle();
     expect(api.to('GET /me/entitlements').length, greaterThan(before));
+    // More features shows where each request now stands.
+    expect(api.to('GET /me/feature-requests'), isNotEmpty);
   });
 
   testWidgets('mark all as read', (tester) async {
