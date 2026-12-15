@@ -31,7 +31,7 @@ Walk these with the demo accounts on beta (password from the team's own records,
 - [ ] Owner, admin or staff: Fees → pay in full, a part payment, void, discount.
 - [ ] Student: Check in (allow location once), a test, homework with a photo (camera and photo library prompts show our texts).
 - [ ] IELTS student: Speaking recording (microphone prompt).
-- [ ] Account → Delete account opens, explains, and asks for a password or code (**don't** delete a shared demo account; use a throwaway account, [tes-taker#374](https://github.com/Sadiquzzaman/tes-taker/issues/374)).
+- [ ] Account → Delete account opens, explains, and asks for a password or code (**don't** delete a shared demo account; use the throwaway account delete.test2@yopmail.com, made for this in [tes-taker#374](https://github.com/Sadiquzzaman/tes-taker/issues/374)).
 - [ ] Bangla and English; a small iPhone (SE size) and an iPad.
 - [ ] Help opens the website's help in the browser.
 

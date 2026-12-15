@@ -11,5 +11,4 @@ Each item: what, and why it waits.
 - Test authoring: tests made with the IELTS category in the academic wizard still open read-only for editing ("Edit on the website"); the IELTS builder is the main way to make IELTS tests.
 - Test authoring: passage images and audio, images on matching items, and option reordering are on the web only; a test that has them opens with "Edit on the website" so nothing is lost.
 - Fees: the web's "Download CSV" of a month's sheet is not in the app; it needs a file-sharing package (owner's approval), and staff usually download from the website.
-- Account deletion: tested only on the fake server. A beta check needs throwaway accounts, never the shared demo ones ([tes-taker#374](https://github.com/Sadiquzzaman/tes-taker/issues/374)).
 - iPhone: pushed pages (class attendance, delete account) rely on the system back gesture; check on Jubaer's iPhone that every one can be left.

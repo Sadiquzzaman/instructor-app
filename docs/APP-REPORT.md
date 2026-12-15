@@ -1,6 +1,40 @@
 # Instructor app — status report
 
-**Updated 6 Dec 2026 for version 0.2.0** (§0). Sections 1–7 describe 0.1.0 as of 24 Nov; §8 is current.
+**Updated 15 Dec 2026 for version 0.2.1** (§0.1). §0 covers 0.2.0. Sections 1–7 describe 0.1.0 as of 24 Nov. §8 is current.
+
+## 0.1 Version 0.2.1 (15 Dec 2026)
+
+The backend closed tes-taker#373 and #374 on 15 Dec. That unblocked the two parts of the 0.2.0 brief that were still open.
+
+| PR | What |
+| --- | --- |
+| #136 | More features shows the workspace's own requests (`GET /me/feature-requests`). Pending shows "Requested". Rejected shows "Not approved", the reason, and "Request again". Granted, closed and unknown statuses show the plan as it is. A feature-request notice reloads both. |
+| #137 | A beta check that **uses** fees, roll call and deletion through the app's screens (`integration_test/beta_actions_test.dart`, run by hand). |
+| #138 | The same check sends a feature request and reads its state. |
+| #139 | Version 0.2.1, with release notes in Bangla and English. |
+
+**Used on beta through the app (15 Dec), not only walked:**
+
+| Part | Account | Result |
+| --- | --- | --- |
+| Fees | demo.owner, Demo School Class 6 A | Set the monthly fee (৳1,200, due on the 10th). Paid one student in full. Recorded part payments and voided them (collected went back to ৳1,200). Gave a ৳100 discount (expected went from ৳6,000 to ৳5,900). **Send reminders**: the confirm step shows; it was cancelled, because beta sends real SMS. No errors. |
+| Roll call | demo.teacher1, Class 7 A | Took the roll with the last student absent, and saved. The app then shows "Roll taken". |
+| Deletion | delete.test3 | The owner of a school is told to hand it over first (`OWNER_MUST_TRANSFER`). |
+| Deletion | delete.test1 | Deleted with the password, signed out, shown "your account has been deleted", and refused at sign-in afterwards. delete.test2 is kept for the iPhone check. |
+| Feature request | demo.owner | Asked for `enable_report_watermark` (201). The app shows "Requested" after a reload, read from the server. The backend has been asked on tes-taker#373 to reject it with a reason, so "Not approved" can be seen on beta. **Not yet seen on beta**; covered by widget tests. |
+
+**Tests:** 838 automated tests, all passing. `flutter analyze` is clean, and CI is green on every PR.
+
+**Beta walk ([BETA-WALK-0.2.1.md](BETA-WALK-0.2.1.md)):** all 24 accounts at phone (360 dp, English) and tablet (1280 dp, Bangla) size. **990 page checks: 974 OK and 16 "no school" (expected for demo.student6); 0 errors, crashes or overflows.** The release APK, test build 157, was installed and spot-checked: sign-in, and More features showing the request from beta.
+
+**Found on the way:**
+- After a deletion, and after signing out, the delete-account page asks the server once more and gets 401. It doesn't show, because the app is already on the login page, so it isn't fixed.
+- The scratch copy of the build scripts was cleared between sessions and has been rewritten. The app isn't affected.
+
+**Estimate:** about 88% of the way to a store release.
+- What's left is people's work: store accounts, the upload-key secrets, the privacy details and tes-taker#359, testers, the real-phone and iPhone checks, and changing the beta password.
+
+---
 
 ## 0. Version 0.2.0 (5–6 Dec 2026)
 
@@ -38,8 +72,8 @@
 - The walk tool missed plan-gated pages on phones and counted the no-school page as an error (#133).
 
 **Not done, or not checked:**
-- **Fee payments, roll-call saves and deletion were not used on beta.** They are tested on the fake server and walked on beta (pages load), but Demo School has no fee plan or roll-call class, and there are no throwaway accounts to delete (tes-taker#374). Nothing was written to beta's shared demo data.
-- **Showing REJECTED feature requests** waits on tes-taker#373.
+- ~~Fee payments, roll-call saves and deletion were not used on beta~~ Used on beta on 15 Dec (§0.1).
+- ~~Showing REJECTED feature requests waits on tes-taker#373~~ Built in 0.2.1 (§0.1).
 - Still not checked: a real phone and an iPhone.
 - **The store .aab** can't be signed until the owner adds the upload-key secrets (§8).
 - **The beta test password:** during the release-APK check, part of the demo accounts' shared password appeared once in an emulator screenshot that I viewed. The screenshot was deleted and nothing was committed or posted, but the owner should change that password (§8).
@@ -268,11 +302,12 @@ Updated 6 Dec for 0.2.0. The full store steps are in [store/play-console.md](sto
 2. **Upload key.** Back it up off this computer and add its four `ANDROID_UPLOAD_*` GitHub secrets (RELEASING §2). As of 6 Dec they aren't there, so **Store release can't sign the .aab yet**. Then run Actions → Store release on `main` and upload the .aab to internal testing.
 3. **Privacy details for tes-taker#359:** company address, support email, hosting company and country, SMS provider, and how long data is kept (see the [PRIVACY-DRAFT.md](PRIVACY-DRAFT.md) notes). Also the target age ([store/data-safety.md](store/data-safety.md) §4) and approving the listing texts.
 4. **Testers:** an email list for internal testing (12 or more people for 14 days if the account is personal).
-5. **Real-phone walk:** install test build 150 or newer on a real Android phone and walk each role: camera, check-in, a test, chat, fees, roll call, IELTS Listening and Speaking.
+5. **Real-phone walk:** install the newest 0.2.1 test build on a real Android phone and walk each role: camera, check-in, a test, chat, fees, roll call, IELTS Listening and Speaking.
 6. **Change the beta test password** shared by the demo accounts (see the 0.2.0 report). Then update the local `beta.env`.
 7. When production is live: set `APP_ENV=production`, and make reviewer demo accounts on production.
 
 **Jubaer (Mac)**
+Use **delete.test2** for the account-deletion check: it is a throwaway account, kept for this. Never use the shared demo accounts.
 1. **Signing:** join the owner's Apple team and turn on automatic signing for `academy.instructor.app` ([store/ios-appstore.md](store/ios-appstore.md) §2).
 2. **iPhone check:** go through the checklist in §3 of the same guide: the back gesture, roll call, fees, permissions, Bangla, iPhone SE and iPad.
 3. **TestFlight:** run `flutter build ipa --release --dart-define=APP_ENV=beta --build-number=<N>`, then upload it and answer export compliance.
@@ -280,5 +315,5 @@ Updated 6 Dec for 0.2.0. The full store steps are in [store/play-console.md](sto
 
 **Backend**
 1. #359: the public privacy and account-deletion pages. Both stores need these links.
-2. #373: let people see their own feature requests, including REJECTED ones.
-3. #374: beta data, so that fees, roll call and deletion can be used on beta and not only on the fake server.
+2. #373 follow-up: reject the test request from demo.owner (`enable_report_watermark`) with a reason, so "Not approved" can be seen on beta.
+3. Re-seed the throwaway deletion accounts after the iPhone check (delete.test1 was deleted on 15 Dec).
