@@ -2,7 +2,9 @@
 
 Updated in every pull request, so the owner and the backend session can see where the app is.
 
-**Last updated:** 6 Dec 2026
+**Last updated:** 15 Dec 2026
+
+**Version 0.2.1 (15 Dec).** More features shows pending and rejected feature requests (#136, tes-taker#373). Fees, roll call and account deletion were used on beta through the app with the backend's test data (#137, #138, tes-taker#374): every step passed. Version 0.2.1 (#139). 838 automated tests pass. The beta walk is in [BETA-WALK-0.2.1.md](BETA-WALK-0.2.1.md). Open with the backend: tes-taker#359 (privacy and deletion pages), and rejecting the test feature request so "Not approved" can be seen on beta.
 
 **Version 0.2.0 (5–6 Dec).** The app catches up with the server: account deletion (#125, tes-taker#364), Help opening the website's guides (#124), switched-off features shown as locked (#126, tes-taker#368), roll call in both of the web's ways (#127, tes-taker#369), monthly fees (#128, tes-taker#370), and a page for people in no school (#130). Flow tests (#129, #133), store guides (#131) and version 0.2.0 (#132) followed. 827 automated tests pass. The beta walk of all 24 accounts at phone (en) and tablet (bn) size is clean: [BETA-WALK-0.2.0.md](BETA-WALK-0.2.0.md). Store steps for the owner and Jubaer: [store/play-console.md](store/play-console.md), [store/ios-appstore.md](store/ios-appstore.md). Open with the backend: tes-taker#359 (privacy and deletion pages), #373 (see your own feature requests, including rejected ones), #374 (beta data for fees, roll call and deletion tests).
 
@@ -139,8 +141,8 @@ Updated in every pull request, so the owner and the backend session can see wher
 | [tes-taker#359](https://github.com/Sadiquzzaman/tes-taker/issues/359) | Privacy policy and account-deletion web pages | High | Both stores need the URLs; the text is the owner's to approve |
 | [tes-taker#360](https://github.com/Sadiquzzaman/tes-taker/issues/360) | A branch-manager demo account | Done | Closed; demo.branch and ielts.branch walked on beta (0.2.0) |
 | [tes-taker#361](https://github.com/Sadiquzzaman/tes-taker/issues/361) | `assetlinks.json` for share links | Done | Closed; live on the website |
-| [tes-taker#373](https://github.com/Sadiquzzaman/tes-taker/issues/373) | `GET /me/feature-requests`: see your own requests, pending and rejected | Medium | The Features page can ask for a feature but cannot show REJECTED until this exists |
-| [tes-taker#374](https://github.com/Sadiquzzaman/tes-taker/issues/374) | Beta data for 0.2.0: fees and roll call on in Demo School, three throwaway accounts | Medium | Fee payments, roll-call saves and deletion are tested on the fake server only; on beta they were walked, not used |
+| [tes-taker#373](https://github.com/Sadiquzzaman/tes-taker/issues/373) | `GET /me/feature-requests`: see your own requests, pending and rejected | Done | Closed 15 Dec; the app shows pending and rejected requests (#136) |
+| [tes-taker#374](https://github.com/Sadiquzzaman/tes-taker/issues/374) | Beta data for 0.2.0: fees and roll call on in Demo School, three throwaway accounts | Done | Closed 15 Dec; fees, roll call and deletion used on beta (#137) |
 
 ## Waiting on the backend (planned, no issue needed)
 
@@ -156,4 +158,4 @@ Live classes are postponed by the owner and left out of every stage.
 See [APP-REPORT.md §8](APP-REPORT.md#8-steps-left-for-people):
 - **owner:** store accounts, the upload key's backup and GitHub secrets, approving the privacy draft, listing texts and target age, a real-phone walk, and production when it is live;
 - **Jubaer:** the iPhone check on his Mac, and App Store screenshots;
-- **backend:** #359, #373, #374.
+- **backend:** #359.
