@@ -2,6 +2,18 @@
 
 Paste the text for each version into Play Console (per language, 500 characters at most) and App Store Connect ("What's New in This Version").
 
+## 0.2.1
+
+### English
+
+- More features now shows your requests: "Requested" while the platform decides, and "Not approved" with the reason if a request was turned down, with a button to ask again.
+- Notices about a feature request open More features with the latest answer.
+
+### Bangla
+
+- আরও ফিচার পাতায় এখন আপনার অনুরোধ দেখা যায়: সিদ্ধান্তের অপেক্ষায় থাকলে "অনুরোধ পাঠানো হয়েছে", আর মঞ্জুর না হলে কারণসহ "মঞ্জুর হয়নি" এবং আবার অনুরোধ করার বোতাম।
+- ফিচার অনুরোধের নোটিশ খুললে আরও ফিচার পাতায় সর্বশেষ উত্তর দেখা যায়।
+
 ## 0.2.0
 
 ### English
