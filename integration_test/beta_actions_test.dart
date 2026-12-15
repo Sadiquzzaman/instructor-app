@@ -13,6 +13,10 @@
 //             delete.test1 (a student) deletes with the password, is signed
 //             out, and can't sign in again. delete.test2 is left for the
 //             iPhone check. Ask the backend to re-seed after a run.
+//   request   demo.owner: on More features, ask for the first locked feature
+//             (it then shows "Requested"), or, once the platform has
+//             answered, report how each request shows ("Not approved" with
+//             its reason and "Request again").
 //
 // Never the shared demo accounts for deletion. Run on a spare emulator:
 //
@@ -37,6 +41,7 @@ import 'package:instructor_app/core/widgets/app_button.dart';
 import 'package:instructor_app/core/widgets/state_views.dart';
 import 'package:instructor_app/features/auth/data/auth_repository.dart';
 import 'package:instructor_app/features/auth/screens/login_screen.dart';
+import 'package:instructor_app/l10n/generated/app_localizations.dart';
 
 const _password = String.fromEnvironment('BETA_TEST_PASSWORD');
 const _actions = String.fromEnvironment('BETA_ACTIONS');
@@ -62,6 +67,7 @@ void main() {
       if (parts.contains('fees')) await run.fees();
       if (parts.contains('rollcall')) await run.rollCall();
       if (parts.contains('delete')) await run.deletion();
+      if (parts.contains('request')) await run.featureRequest();
       await run.signOut();
       // ignore: avoid_print
       print('ACT_DONE|ok=${run.ok}|problems=${run.bad}');
@@ -298,6 +304,98 @@ class _Run {
       return;
     }
     log('roll-call class found', false, 'none today for demo.teacher1');
+  }
+
+  Future<void> featureRequest() async {
+    _part = 'request';
+    if (!await signIn('demo.owner@yopmail.com')) {
+      return log('sign in', false, visible());
+    }
+    await go('/features');
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    final rows = keysStarting('feature-')
+        .where(
+          (k) =>
+              !k.startsWith('group-') &&
+              !k.startsWith('request-') &&
+              !k.startsWith('rejected-'),
+        )
+        .toList();
+    log('features listed', rows.isNotEmpty, '${rows.length}');
+    Future<void> show(String k) async {
+      if (!has(key('feature-$k'))) {
+        await tester.scrollUntilVisible(
+          key('feature-$k'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+      }
+      await tester.ensureVisible(key('feature-$k'));
+      await settle();
+    }
+
+    String state(String k) {
+      Finder inRow(Finder f) =>
+          find.descendant(of: key('feature-$k'), matching: f);
+      if (has(inRow(find.text(l10n.featuresPageIncluded)))) return 'included';
+      if (has(inRow(find.text(l10n.featuresPageRequested)))) return 'requested';
+      if (has(inRow(find.text(l10n.featuresPageRejected)))) return 'rejected';
+      return 'locked';
+    }
+
+    final rejected = [
+      for (final k in rows)
+        if (state(k) == 'rejected') k,
+    ];
+    final requested = [
+      for (final k in rows)
+        if (state(k) == 'requested') k,
+    ];
+    if (rejected.isNotEmpty || requested.isNotEmpty) {
+      for (final k in rejected) {
+        await show(k);
+        log(
+          'rejected: $k',
+          has(
+            find.descendant(
+              of: key('feature-$k'),
+              matching: find.text(l10n.featuresPageRequestAgain),
+            ),
+          ),
+          has(key('feature-rejected-reason-$k'))
+              ? 'with a reason'
+              : 'no reason',
+        );
+      }
+      for (final k in requested) {
+        log('pending: $k', true);
+      }
+      return;
+    }
+    final locked = rows.firstWhere(
+      (k) => state(k) == 'locked',
+      orElse: () => '',
+    );
+    if (locked.isEmpty) return log('a locked feature to ask for', false);
+    await tap(
+      find.descendant(
+        of: key('feature-$locked'),
+        matching: find.text(l10n.featuresPageRequest),
+      ),
+    );
+    await type(
+      'feature-request-note',
+      'Beta test of feature requests from the app',
+    );
+    await tap(find.text(l10n.featuresPageSend));
+    await settle();
+    await show(locked);
+    log('asked for $locked', state(locked) == 'requested', visible());
+    // Shown again after a fresh load: it comes from the server now.
+    await go('/today');
+    await go('/features');
+    await show(locked);
+    log('still requested after reload', state(locked) == 'requested');
   }
 
   Future<void> deletion() async {
