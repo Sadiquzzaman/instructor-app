@@ -21,7 +21,7 @@ The backend closed tes-taker#373 and #374 on 15 Dec. That unblocked the two part
 | Roll call | demo.teacher1, Class 7 A | Took the roll with the last student absent, and saved. The app then shows "Roll taken". |
 | Deletion | delete.test3 | The owner of a school is told to hand it over first (`OWNER_MUST_TRANSFER`). |
 | Deletion | delete.test1 | Deleted with the password, signed out, shown "your account has been deleted", and refused at sign-in afterwards. delete.test2 is kept for the iPhone check. |
-| Feature request | demo.owner | Asked for `enable_report_watermark` (201). The app shows "Requested" after a reload, read from the server. The backend has been asked on tes-taker#373 to reject it with a reason, so "Not approved" can be seen on beta. **Not yet seen on beta**; covered by widget tests. |
+| Feature request | demo.owner | Asked for `enable_report_watermark` (201). The app shows "Requested" after a reload, read from the server. The backend then rejected it with a reason (tes-taker#373). On 16 Dec the app showed "Not approved", the reason and "Request again" on beta, and sent nothing new. |
 
 **Tests:** 838 automated tests, all passing. `flutter analyze` is clean, and CI is green on every PR.
 
@@ -315,5 +315,4 @@ Use **delete.test2** for the account-deletion check: it is a throwaway account, 
 
 **Backend**
 1. #359: the public privacy and account-deletion pages. Both stores need these links.
-2. #373 follow-up: reject the test request from demo.owner (`enable_report_watermark`) with a reason, so "Not approved" can be seen on beta.
-3. Re-seed the throwaway deletion accounts after the iPhone check (delete.test1 was deleted on 15 Dec).
+2. Re-seed the throwaway deletion accounts after the iPhone check (delete.test1 was deleted on 15 Dec).
