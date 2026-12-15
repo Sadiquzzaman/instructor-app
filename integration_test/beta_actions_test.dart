@@ -7,8 +7,11 @@
 //             student in full, record and void a part payment for another,
 //             give a third a discount, and open "Send reminders" but cancel
 //             at the confirm step (beta's guardian numbers get real SMS).
-//   rollcall  demo.teacher1: take today's roll call in a roll-call class
-//             (Demo School Class 7 A), the last student absent.
+//   rollcall  demo.teacher1: take today's roll call in the roll-call class
+//             that starts at ROLLCALL_TIME (default 7:00; Demo School Class
+//             7 A), with EVERY student present: an absent or late mark can
+//             send a real SMS to guardians on beta. A class whose roll is
+//             already taken is left alone.
 //   delete    delete.test3 (owns a school) is told to hand over first;
 //             delete.test1 (a student) deletes with the password, is signed
 //             out, and can't sign in again. delete.test2 is left for the
@@ -45,6 +48,10 @@ import 'package:instructor_app/l10n/generated/app_localizations.dart';
 
 const _password = String.fromEnvironment('BETA_TEST_PASSWORD');
 const _actions = String.fromEnvironment('BETA_ACTIONS');
+const _rollCallTime = String.fromEnvironment(
+  'ROLLCALL_TIME',
+  defaultValue: '7:00',
+);
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -279,21 +286,46 @@ class _Run {
     }
     await go('/attendance');
     final slots = keysStarting('session-');
+    final rows = <String>[];
     log('today\'s classes', slots.isNotEmpty, '${slots.length} classes');
     for (final slot in slots) {
       await go('/attendance');
       if (!has(key('session-$slot'))) continue;
+      final row = find
+          .descendant(of: key('session-$slot'), matching: find.byType(Text))
+          .evaluate()
+          .map((e) => (e.widget as Text).data ?? '')
+          .join(' ');
+      rows.add(row);
+      if (!row.contains(_rollCallTime)) continue;
       await tap(key('session-$slot'));
       await settle();
       if (!has(key('roll-call'))) continue;
-      log('roll-call class found', true, slot);
+      log('roll-call class found', true, row);
       if (has(key('roll-call-closed'))) {
         return log('open for roll call', false, visible());
+      }
+      final l10n = lookupAppLocalizations(const Locale('en'));
+      if (has(find.text(l10n.classAttendanceRollCallTaken))) {
+        return log('already taken: left alone', true, slot);
       }
       final students = keysStarting('roll-absent-');
       log('students listed', students.isNotEmpty, '${students.length}');
       if (students.isEmpty) return;
-      await tap(key('roll-absent-${students.last}'));
+      // Everyone present: tick nobody. Make sure no box is ticked.
+      final ticked = [
+        for (final id in students)
+          if (tester.widget<CheckboxListTile>(key('roll-absent-$id')).value ==
+              true)
+            id,
+      ];
+      if (ticked.isNotEmpty) {
+        return log(
+          'all present before saving',
+          false,
+          '${ticked.length} ticked',
+        );
+      }
       await tap(key('roll-call-save'));
       await settle();
       log(
@@ -303,7 +335,11 @@ class _Run {
       );
       return;
     }
-    log('roll-call class found', false, 'none today for demo.teacher1');
+    log(
+      'roll-call class found',
+      false,
+      'none at $_rollCallTime today for demo.teacher1: ${rows.join(' ; ')}',
+    );
   }
 
   Future<void> featureRequest() async {
